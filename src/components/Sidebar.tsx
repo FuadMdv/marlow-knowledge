@@ -1,0 +1,88 @@
+"use client";
+
+import { ChevronsUpDown, CircleHelp, Files, FlaskConical, House, Menu, MessageSquareText, Quote, RefreshCw, Scale, Search, X, type LucideIcon } from "lucide-react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { useState } from "react";
+import { post } from "./api";
+import { Initials } from "./Initials";
+import styles from "./Sidebar.module.css";
+
+type Person = { id: string; name: string; title: string; isAdmin: boolean };
+type Props = {
+  company: string;
+  people: Person[];
+  personId: string;
+  disagreementCount: number;
+  unansweredCount: number;
+};
+
+export function Sidebar({ company, people, personId, disagreementCount, unansweredCount }: Props) {
+  const pathname = usePathname();
+  const [isOpen, setIsOpen] = useState(false);
+  const close = () => setIsOpen(false);
+
+  const { isAdmin } = people.find(({ id }) => id === personId)!;
+  const item = (href: string, label: string, Icon: LucideIcon, count = 0) => (
+    <Link href={href} className={styles.item} aria-current={(href === "/" ? pathname === "/" : pathname.startsWith(href)) ? "page" : undefined} onClick={close}>
+      <Icon size={18} strokeWidth={1.75} />{label}{count > 0 && <span>{count}</span>}
+    </Link>
+  );
+
+  return (
+    <header className={styles.sidebar}>
+      <div className={styles.top}>
+        <Link href="/" className={styles.brand} onClick={close}>
+          <span className={styles.mark}><Quote size={17} strokeWidth={1.75} fill="currentColor" /></span>
+          <span><strong>Marlow</strong><small>{company}</small></span>
+        </Link>
+        <button className={styles.toggle} aria-expanded={isOpen} aria-controls="menu" onClick={() => setIsOpen(!isOpen)}>
+          {isOpen ? <X size={20} strokeWidth={1.75} /> : <Menu size={20} strokeWidth={1.75} />}
+          <span className="srOnly">Menu</span>
+        </button>
+      </div>
+
+      <div id="menu" className={styles.menu} data-open={isOpen}>
+        <nav aria-label="Pages">
+          {item("/", "Home", House)}
+          {item("/ask", "Ask", Search)}
+          {item("/questions", "Questions", MessageSquareText)}
+          {item("/unanswered", "Unanswered", CircleHelp, unansweredCount)}
+          {item("/disagreements", "Disagreements", Scale, disagreementCount)}
+          {item("/documents", "Documents", Files)}
+        </nav>
+        {isAdmin && (
+          <nav className={styles.upkeep} aria-label="Upkeep">
+            {item("/sync", "Sync", RefreshCw)}
+            {item("/quality", "Quality", FlaskConical)}
+          </nav>
+        )}
+        <div className={styles.foot}>
+          <PersonSwitch people={people} personId={personId} onSwitch={close} />
+        </div>
+      </div>
+    </header>
+  );
+}
+
+/** A stand-in for sign-in. Everything on the screen is computed again with the rights of the chosen person. */
+function PersonSwitch({ people, personId, onSwitch }: { people: Person[]; personId: string; onSwitch: () => void }) {
+  const router = useRouter();
+  const person = people.find(({ id }) => id === personId)!;
+  const switchTo = async (id: string) => {
+    await post("session", { personId: id });
+    onSwitch();
+    router.push("/");
+    router.refresh();
+  };
+  return (
+    <label className={styles.person}>
+      <Initials name={person.name} />
+      <span className={styles.name}><strong>{person.name}</strong><small>{person.title}</small></span>
+      <ChevronsUpDown size={16} strokeWidth={1.75} />
+      <select aria-label="Sample person" value={personId} onChange={(event) => switchTo(event.target.value)}>
+        {people.map(({ id, name, title }) => <option key={id} value={id}>{`${name}, ${title.toLowerCase()}`}</option>)}
+      </select>
+    </label>
+  );
+}

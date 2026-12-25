@@ -1,0 +1,5 @@
+/* The chart takes the height that is left, so the page ends with the window. */
+.home { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 16px; min-height: calc(100dvh - 42px); }
+.home > :first-child { margin-bottom: 4px; }
+
+@media (max-width: 900px) { .home { min-height: 0; } }

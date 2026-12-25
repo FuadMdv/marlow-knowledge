@@ -1,0 +1,17 @@
+.ask { position: relative; display: flex; align-items: center; gap: 10px; width: 420px; height: 46px; padding: 0 8px 0 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--muted); }
+.ask:hover, .ask:focus-within { border-color: #4a5157; }
+.ask input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; color: var(--ink); }
+.ask input::placeholder { color: var(--muted); opacity: 1; }
+.ask kbd { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--line); border-radius: 7px; background: var(--raised); font: inherit; font-size: 14px; }
+.send { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--ink); color: var(--ground); }
+.spinner { animation: turn 0.9s linear infinite; }
+@keyframes turn { to { rotate: 1turn; } }
+
+.examples, .error { position: absolute; z-index: 5; top: calc(100% + 8px); left: -1px; right: -1px; border: 1px solid #3a3f44; border-radius: 12px; background: var(--raised); }
+.examples { padding: 6px; visibility: hidden; }
+.ask:focus-within .examples { visibility: visible; }
+.examples button { width: 100%; padding: 9px 10px; border-radius: 6px; color: var(--text); font-size: 15px; }
+.examples button:is(:hover, :focus-visible) { background: #2a2e32; color: var(--ink); }
+.ask .error { padding: 10px 14px; color: var(--ink); font-size: 15px; }
+
+@media (max-width: 900px) { .ask { width: 100%; } .ask kbd { display: none; } }

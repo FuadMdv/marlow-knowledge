@@ -1,0 +1,26 @@
+.kinds { margin-top: 20px; }
+.kinds > li { border-top: 1px solid var(--line); }
+.kinds > li:last-child { border-bottom: 1px solid var(--line); }
+.kinds summary { display: grid; grid-template-columns: 400px minmax(0, 1fr) 90px 18px; align-items: center; gap: 28px; padding: 24px 0; list-style: none; cursor: pointer; }
+.kinds summary::-webkit-details-marker { display: none; }
+.kinds summary > svg, .kinds h2 svg { color: var(--muted); }
+.kinds [open] > summary > svg { transform: rotate(180deg); }
+.kinds h2 { display: flex; align-items: center; gap: 12px; font-size: 20px; letter-spacing: -0.015em; }
+.kinds strong { font-size: 20px; text-align: right; }
+.bar { height: 10px; border-radius: 5px; background: var(--raised); }
+.bar i { display: block; height: 100%; border-radius: 5px; background: var(--mint); }
+
+.kinds details ul { padding: 0 46px 20px 32px; }
+.kinds details li { display: flex; justify-content: space-between; gap: 24px; padding: 9px 0; }
+.kinds details li > :last-child { color: var(--muted); text-align: right; }
+.kinds small { margin-left: 6px; color: var(--muted); font-size: 15px; }
+.kinds [data-failed] { color: var(--red); }
+
+@media (max-width: 900px) {
+  .kinds { margin-top: 8px; }
+  .kinds summary { grid-template-columns: minmax(0, 1fr) auto 18px; gap: 14px; padding: 20px 0; }
+  .kinds h2 { font-size: 18px; }
+  .bar { grid-row: 2; grid-column: 1 / -1; }
+  .kinds details ul { padding-inline: 0; }
+  .kinds small { display: block; margin-left: 0; }
+}

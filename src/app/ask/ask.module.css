@@ -1,0 +1,8 @@
+.ask { max-width: 820px; margin: 0 auto; padding-top: clamp(24px, 11vh, 110px); }
+.ask h1 { margin-bottom: 24px; font-size: 40px; }
+.ask section li { display: flex; align-items: baseline; gap: 20px; padding: 15px 0; border-top: 1px solid var(--line); color: var(--muted); }
+.ask section a { margin-right: auto; color: var(--ink); font-size: 18px; }
+.ask section a:hover { color: var(--mint); }
+.ask time { min-width: 64px; text-align: right; white-space: nowrap; }
+
+@media (max-width: 900px) { .ask { padding-top: 8px; } .ask h1 { font-size: 30px; } }

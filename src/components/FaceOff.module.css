@@ -1,0 +1,6 @@
+.pager { display: flex; align-items: center; gap: 10px; color: var(--muted); white-space: nowrap; }
+.agreed { color: var(--muted); }
+
+.sheets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 28px; }
+
+@media (max-width: 900px) { .sheets { gap: 12px; } }

@@ -1,0 +1,21 @@
+.document { max-width: 1080px; padding: 14px 0 40px; }
+.document header { max-width: 680px; margin-bottom: 36px; }
+.document h1 { font-size: 40px; text-wrap: balance; }
+.document header p { margin-top: 10px; color: var(--muted); }
+.document section { display: grid; grid-template-columns: minmax(0, 640px) minmax(0, 1fr); gap: 72px; padding: 14px 0 26px; scroll-margin-top: 24px; }
+.document h2 { margin-bottom: 8px; font-size: 22px; letter-spacing: -0.015em; }
+/* The passage that an answer pointed to. */
+.document section:target h2 { color: var(--mint); }
+
+.document aside { padding-top: 5px; color: var(--muted); font-size: 15px; }
+.document aside p { display: flex; justify-content: space-between; gap: 20px; padding: 6px 0; }
+.document aside span { flex: none; }
+.document aside a:hover { color: var(--mint); }
+.document aside .disputed { color: var(--red); }
+.document aside .warning { color: var(--red); }
+
+@media (max-width: 900px) {
+  .document { padding-top: 4px; }
+  .document h1 { font-size: 30px; }
+  .document section { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+}

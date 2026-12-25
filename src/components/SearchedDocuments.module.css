@@ -1,0 +1,7 @@
+.searched { padding-top: 20px; border-top: 1px solid var(--line); }
+.searched[data-wide="true"] { grid-column: 1 / -1; }
+.searched h2 { display: flex; align-items: center; gap: 10px; }
+.searched svg { color: var(--muted); }
+.searched p { margin: 14px 0 4px; color: var(--muted); }
+.searched button { display: flex; align-items: center; gap: 10px; padding: 7px 0; }
+.searched button:is(:hover, [aria-pressed="true"]) { color: var(--mint); }

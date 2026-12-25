@@ -1,0 +1,24 @@
+.oldest { max-width: 900px; margin-top: 6px; color: var(--ink); font-size: 26px; line-height: 1.32; letter-spacing: -0.02em; text-wrap: balance; }
+.oldest a { color: var(--mint); }
+
+.table { width: 100%; margin-top: 32px; border-collapse: collapse; table-layout: fixed; }
+.table th { padding: 0 0 10px; color: var(--muted); font-size: 14px; font-weight: 400; text-align: left; }
+.table :is(th, td):nth-child(2) { width: 190px; }
+.table :is(th, td):last-child { width: 32%; }
+.table td { height: 52px; padding: 0; border-top: 1px solid var(--line); color: var(--muted); }
+.table tr { position: relative; }
+.table a { display: flex; align-items: center; gap: 12px; padding-right: 16px; color: var(--ink); }
+.table a svg { color: var(--muted); }
+.table a::after { content: ""; position: absolute; inset: 0; }
+.table tbody tr:hover a { color: var(--mint); }
+.table td:last-child b { float: right; width: 52px; color: var(--ink); font-weight: 400; text-align: right; }
+.answers { float: left; width: calc(100% - 64px); height: 8px; margin-top: 8px; }
+.answers i { display: block; height: 100%; border-radius: 4px; background: var(--mint); }
+
+@media (max-width: 900px) {
+  .oldest { font-size: 21px; }
+  .table :is(th, td):nth-child(2) { width: 112px; }
+  .table :is(th, td):last-child { width: 64px; text-align: right; }
+  .table td { padding-block: 10px; }
+  .answers { display: none; }
+}

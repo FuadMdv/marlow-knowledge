@@ -1,0 +1,18 @@
+.box > p { margin: 14px 0 28px; color: var(--muted); }
+.form { display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 24px; }
+.form:focus-within { border-color: #4a5157; }
+.form input { flex: 1; min-width: 0; height: 52px; border: 0; outline: 0; background: none; color: var(--ink); font-size: 22px; letter-spacing: -0.01em; }
+.form input::placeholder { color: var(--muted); opacity: 1; }
+.form button { min-height: 52px; padding: 0 24px; border-radius: 8px; }
+.spinner { animation: turn 0.9s linear infinite; }
+@keyframes turn { to { rotate: 1turn; } }
+.box li { border-top: 1px solid var(--line); }
+.box li:last-child { border-bottom: 1px solid var(--line); }
+.box li button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; color: var(--ink); font-size: 18px; }
+.box li svg { color: var(--muted); }
+.box li button:hover, .box li button:hover svg { color: var(--mint); }
+
+@media (max-width: 900px) {
+  .form { flex-direction: column; align-items: stretch; padding: 8px 12px 12px; }
+  .form input { flex: none; padding: 0 6px; font-size: 18px; }
+}

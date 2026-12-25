@@ -1,0 +1,31 @@
+.desk { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; gap: 32px; }
+.list li { border-top: 1px solid var(--line); }
+.list li:last-child { border-bottom: 1px solid var(--line); }
+.list button { width: 100%; display: flex; align-items: center; gap: 20px; padding: 18px 16px; color: var(--muted); }
+.list button > span:first-child { flex: 1; min-width: 0; }
+.list strong { display: block; margin-bottom: 2px; color: var(--text); font-size: 18px; font-weight: 400; line-height: 1.35; }
+.list button:hover strong, .list [aria-pressed="true"] strong { color: var(--ink); }
+.list button > span:last-child { color: var(--ink); font-size: 34px; line-height: 1; letter-spacing: -0.03em; text-align: right; }
+.list [aria-pressed="true"] { background: var(--raised); }
+
+.decision { padding: 26px 30px 28px; }
+.decision > p { color: var(--muted); }
+.decision h2 { margin-top: 4px; font-size: 30px; line-height: 1.22; letter-spacing: -0.025em; }
+.closest { margin: 24px 0 28px; padding-top: 20px; border-top: 1px solid var(--line); }
+.closest figcaption, .closest > span { color: var(--muted); }
+.closest blockquote { margin: 8px 0 14px; font-size: 19px; line-height: 1.5; }
+.closest a { margin-right: 14px; color: var(--ink); }
+.closest a:hover, .decided a { color: var(--mint); }
+.decision form { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: end; gap: 10px; }
+.decision label span { display: block; margin-bottom: 8px; }
+.decision select { width: 100%; }
+.decided { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+
+@media (max-width: 900px) {
+  .desk { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .list button { padding-inline: 12px; }
+  .decision { padding: 20px 18px; }
+  .decision h2 { font-size: 24px; }
+  .decision form { grid-template-columns: minmax(0, 1fr); }
+  .decided { flex-direction: column; align-items: start; }
+}
