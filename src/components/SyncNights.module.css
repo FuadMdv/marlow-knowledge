@@ -1,15 +1,18 @@
 .sync { display: flex; align-items: center; gap: 16px; }
-.nights { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; gap: 32px; margin-top: 12px; }
+.nights { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; gap: 32px; margin-top: 12px; }
 .nights section > h2 { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
 .nights h2 svg, .nights h3 svg { color: var(--muted); }
 
-.list li { border-top: 1px solid var(--line); }
-.list li:last-child { border-bottom: 1px solid var(--line); }
-.list a { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; align-items: center; gap: 16px; min-height: 58px; padding: 8px 16px; color: var(--muted); }
-.list a:hover { background: var(--card); }
-.list a[aria-current] { background: var(--raised); }
-.list b { color: var(--ink); font-size: 20px; font-weight: 400; }
-.list b[data-incomplete] { color: var(--red); font-size: 16px; }
+.calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.weekday { color: var(--muted); font-size: 14px; }
+.calendar a { display: flex; flex-direction: column; justify-content: space-between; height: clamp(76px, (100dvh - 290px) / 6, 104px); padding: 9px 11px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); }
+.calendar a[data-quiet] { border-color: transparent; background: none; color: var(--muted); }
+.calendar a:hover { background: var(--raised); }
+.calendar a[aria-current] { border-color: var(--mint); background: var(--raised); }
+.icons { display: flex; gap: 6px; min-height: 20px; color: var(--mint); }
+.icons [data-failed], .key [data-failed] { color: var(--red); }
+.key { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; color: var(--muted); font-size: 15px; }
+.key li { display: flex; align-items: center; gap: 8px; }
 
 .nights .night { padding: 26px 30px 14px; }
 .nights .night > h2 { margin-bottom: 20px; font-size: 26px; line-height: 1.2; letter-spacing: -0.025em; }
@@ -25,5 +28,8 @@
   .sync { flex-direction: row-reverse; }
   .nights { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .nights .night { padding: 20px 18px 6px; }
-  .list a { padding-inline: 12px; }
+  .calendar { gap: 4px; }
+  .calendar a { height: 66px; padding: 6px; font-size: 15px; }
+  .icons { gap: 1px; }
+  .icons svg { width: 17px; }
 }

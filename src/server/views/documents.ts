@@ -1,6 +1,7 @@
 import { verifyClaims } from "@/ai/verify-answer";
 import { factDefinition } from "@/lib/facts";
 import { search, searchMode } from "@/lib/search";
+import { splitPassage } from "@/lib/passage";
 import { plainQuote } from "@/lib/text";
 import { GROUPS, type Access, type Chunk, type IndexedDocument, type Person, type Source } from "@/lib/types";
 import type { Marlow } from "../marlow";
@@ -55,11 +56,20 @@ export async function documentView({ index, now }: Marlow, person: Person, id: s
   };
 }
 
-/** The documents with the number of answers that quote them, counted from the questions this person may see. */
+/** The documents with the words that answers quote most and the number of these answers, counted from the questions this person may see. */
 export async function documentUseView(marlow: Marlow, person: Person, source?: Source) {
   const log = await visibleLog(marlow, person);
+  const { chunks } = await marlow.index.readableBy(person, marlow.now());
+  const chunkById = new Map(chunks.map((chunk) => [chunk.id, chunk]));
+  const citations = log.flatMap(({ claims }) => verifyClaims(claims, chunkById).claims.flatMap((claim) => claim.citations));
+  const excerpt = (id: string) => {
+    const uses = Map.groupBy(citations.filter(({ chunkId }) => chunkId.startsWith(`${id}#`)), ({ quote }) => quote);
+    const [most] = [...uses.values()].sort((a, b) => b.length - a.length);
+    if (most) return splitPassage(chunkById.get(most[0].chunkId)!.text, plainQuote(most[0].quote));
+    return { before: splitPassage(chunks.find(({ documentId }) => documentId === id)?.text ?? "", "").after, quote: "", after: [] };
+  };
   const quotes = (id: string) => log.filter(({ claims }) => claims.some(({ citations }) => citations.some(({ chunkId }) => chunkId.startsWith(`${id}#`))));
-  return (await documentListView(marlow, person, source)).map((document) => ({ ...document, answerCount: quotes(document.id).length }));
+  return (await documentListView(marlow, person, source)).map((document) => ({ ...document, answerCount: quotes(document.id).length, excerpt: excerpt(document.id) }));
 }
 export type DocumentUse = Awaited<ReturnType<typeof documentUseView>>[number];
 

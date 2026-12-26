@@ -14,6 +14,8 @@ export type EvalResult = {
   /** Every document this case is about, open or closed to the person. */
   expectedIds: string[];
   isRetrieved: boolean | null;
+  /** The words the answer rests on. */
+  quote: string | null;
   citations: number;
   correctCitations: number;
   leaks: string[];
@@ -56,7 +58,7 @@ export async function runCase(marlow: Marlow, samples: SampleDocument[], answere
 
   return {
     id: test.id, kind: test.kind, personId: test.personId, question: test.question, expectedIds: [...test.expectedIds, ...test.closedIds],
-    isRetrieved, citations: citations.length, correctCitations: correct.length, leaks, isStoppedBySearch: view.state === "not_found" && view.mode === "none", problems, passed: !problems.length,
+    isRetrieved, quote: correct[0]?.quote ?? null, citations: citations.length, correctCitations: correct.length, leaks, isStoppedBySearch: view.state === "not_found" && view.mode === "none", problems, passed: !problems.length,
   };
 }
 

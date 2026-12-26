@@ -10,11 +10,11 @@ tells the owners when two documents say different things. The company, its peopl
 | --- | --- |
 | Home | Which two documents disagree this morning, and do people get answers? |
 | Ask | One question. Each sentence of the answer opens its source at the exact words, and shows how many documents were read |
-| Questions | What do people ask again and again? |
+| Questions | What do people ask again and again? The most asked question is the largest card |
 | Unanswered | What should be written down next, and by whom? |
 | Disagreements | Since when do documents say different things? Their owner marks the right one |
-| Documents | Which texts do answers lean on, and are they old? Each opens for reading, with the quoted words lit |
-| Sync, Quality | For the knowledge manager: is the index current, and which tests pass? |
+| Documents | Which texts do answers lean on, and are they old? Each is a page with the most quoted words lit, and opens for reading, with the quoted words lit |
+| Sync, Quality | For the knowledge manager: is the index current, night by night, and which tests pass? |
 
 The switch at the foot of the menu shows the same screens to eight people.
 

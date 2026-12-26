@@ -1,4 +1,5 @@
 import { TestQuestions } from "@/components/TestQuestions";
+import { plainQuote } from "@/lib/text";
 import { getMarlow } from "@/server";
 import { pageOrNotFound } from "@/server/page-or-not-found";
 import { findPerson } from "@/server/people";
@@ -18,6 +19,7 @@ export default async function Quality() {
   const tests = results.map((result, index) => ({
     number: index + 1, kind: result.kind, passed: result.passed,
     question: result.isClosed ? null : result.question, askedAs: result.isClosed ? null : findPerson(result.personId)!.title,
+    quote: result.isClosed || !result.quote ? null : plainQuote(result.quote),
     problems: result.isClosed ? [] : result.problems,
   }));
 

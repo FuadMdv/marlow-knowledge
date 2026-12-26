@@ -14,14 +14,16 @@ import styles from "./SyncNights.module.css";
 type Props = { title: string; dates: string[]; runs: SyncRunView[]; chosen: string; chosenLabel: string };
 type Change = SyncRunView["changes"][number];
 
+const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const columnOf = (date: string) => ((new Date(date).getUTCDay() + 6) % 7) + 1;
 const changesIn = ({ changes, closedChanges }: SyncRunView) => changes.length + closedChanges;
 
-/** The nights that brought something new, and what one of them changed. Quiet nights are only counted. */
+/** A calendar of the nights with the sources that brought something new, and what the chosen night changed. */
 export function SyncNights({ title, dates, runs, chosen, chosenLabel }: Props) {
   // The latest run comes first, also when somebody synced again by hand.
   const lastRun = runs[0];
   const runsOf = (date: string) => runs.filter(({ startedAt }) => startedAt.startsWith(date)).toSorted((a, b) => SOURCES.indexOf(a.source) - SOURCES.indexOf(b.source));
-  const nights = dates.toReversed().map((date) => ({ date, news: runsOf(date).filter((run) => changesIn(run) || run.status !== "ok") })).filter(({ news }) => news.length);
+  const newsOf = (date: string) => runsOf(date).filter((run) => changesIn(run) || run.status !== "ok");
   const ofNight = runsOf(chosen);
   return (
     <>
@@ -31,17 +33,29 @@ export function SyncNights({ title, dates, runs, chosen, chosenLabel }: Props) {
       </header>
       <div className={styles.nights}>
         <section>
-          <h2><Moon size={18} strokeWidth={1.75} />{nights.length} of {dates.length} nights brought changes</h2>
-          <ul className={styles.list}>
-            {nights.map(({ date, news }) => (
-              <li key={date}>
-                <Link href={`/sync?night=${date}`} scroll={false} aria-current={date === chosen || undefined}>
-                  <strong>{formatDay(date)}</strong>
-                  <span>{news.map(({ source }) => SOURCE_LABEL[source]).filter((label, index, all) => all.indexOf(label) === index).join(", ")}</span>
-                  {news.some(({ status }) => status !== "ok") ? <b data-incomplete>Not complete</b> : <b>{news.reduce((sum, run) => sum + changesIn(run), 0)}</b>}
-                </Link>
-              </li>
-            ))}
+          <h2><Moon size={18} strokeWidth={1.75} />{dates.filter((date) => newsOf(date).length).length} of {dates.length} nights brought changes</h2>
+          <ol className={styles.calendar}>
+            {WEEKDAYS.map((name) => <li key={name} className={styles.weekday}>{name}</li>)}
+            {dates.map((date) => {
+              const news = newsOf(date);
+              return (
+                <li key={date} style={{ gridColumn: columnOf(date) }}>
+                  <Link href={`/sync?night=${date}`} scroll={false} aria-current={date === chosen || undefined} data-quiet={!news.length || undefined}>
+                    <span>{date === dates[0] || date.endsWith("-01") ? formatDay(date) : Number(date.slice(8))}</span>
+                    <span className={styles.icons}>
+                      {[...new Set(news.map(({ source }) => source))].map((source) => {
+                        const Icon = SOURCE_ICON[source];
+                        return <Icon key={source} size={20} strokeWidth={1.75} aria-label={SOURCE_LABEL[source]} data-failed={news.some((run) => run.source === source && run.status !== "ok") || undefined} />;
+                      })}
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ol>
+          <ul className={styles.key}>
+            {SOURCES.map((source) => { const Icon = SOURCE_ICON[source]; return <li key={source}><Icon size={18} strokeWidth={1.75} />{SOURCE_LABEL[source]}</li>; })}
+            <li data-failed>Not complete</li>
           </ul>
         </section>
         <section className={`card ${styles.night}`}>
