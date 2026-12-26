@@ -39,9 +39,9 @@ export function Sheet({ statement, isRight, onChoose }: Props) {
       </span>
     </>
   );
-  if (!onChoose) return <article className={`card ${styles.sheet}`}>{content}</article>;
+  if (!onChoose) return <article className={styles.sheet}>{content}</article>;
   return (
-    <label className={`card ${styles.sheet}`} data-chosen={isRight}>
+    <label className={styles.sheet} data-chosen={isRight}>
       <input type="radio" className="srOnly" checked={isRight} onChange={onChoose} />
       {content}
     </label>

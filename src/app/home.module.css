@@ -1,11 +1,9 @@
-/* The two sheets take the height that is left, so the page ends with the window. */
-.home { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 20px; min-height: calc(100dvh - 42px); }
+.home { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
 .home header p { color: var(--muted); }
 .home > header h1 { font-size: 40px; letter-spacing: -0.04em; }
 .home > header { padding-top: 10px; }
-.home > section { margin-top: 12px; }
+.home > section { margin-top: 8px; }
 
 @media (max-width: 900px) {
-  .home { min-height: 0; }
   .home > header h1 { font-size: 32px; }
 }
