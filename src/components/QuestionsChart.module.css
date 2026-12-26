@@ -1,4 +1,4 @@
-.chart { display: flex; flex-direction: column; min-height: 280px; padding: 22px 28px 20px; }
+.chart { display: flex; flex-direction: column; height: 300px; margin-bottom: 20px; padding: 22px 28px 20px; }
 .chart header { display: flex; align-items: baseline; gap: 24px; margin-bottom: 18px; }
 .chart header > div { margin-right: auto; }
 .chart h2 svg { display: inline; margin-right: 10px; vertical-align: -3px; }
@@ -30,6 +30,7 @@
   .chart { padding: 20px 18px 16px; }
   .chart header { flex-wrap: wrap; gap: 4px 20px; }
   .chart header > div { width: 100%; }
+  .chart { height: auto; }
   .plot { flex: none; height: 150px; }
   .days li:nth-child(14n + 8) .label { display: none; }
 }

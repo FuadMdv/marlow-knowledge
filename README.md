@@ -4,11 +4,11 @@ Pellworth Mechanical repairs commercial heating and cooling. Its rules are sprea
 some of them disagree. Marlow answers a question with exact quotes, shows a person only what they may open anyway, and
 tells the owners when two documents say different things. The company, its people and all documents are made up.
 
-![Home: two documents that disagree and how many questions got an answer](docs/home.png)
+![Home: ask the documents, or settle what two of them say differently](docs/home.png)
 
 | Page | Its question |
 | --- | --- |
-| Home | Which two documents disagree this morning, and do people get answers? |
+| Home | Ask the documents, or settle what two of them say differently. |
 | Ask | One question. Each sentence of the answer opens its source at the exact words, and shows how many documents were read. Below the question, the pages most answers come from |
 | Questions | What do people ask again and again? The most asked question is the largest card |
 | Unanswered | What should be written down next, and by whom? |

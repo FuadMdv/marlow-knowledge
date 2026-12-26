@@ -37,8 +37,8 @@ svg { flex: none; }
 
 .card { border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--card); }
 
-.button { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 0 18px; border-radius: var(--radius-control); background: var(--mint); color: #08130e; font-weight: 500; white-space: nowrap; transition: background 0.15s; }
-.button:hover:not(:disabled) { background: #9aeccb; }
+.button { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 0 18px; border-radius: var(--radius-control); background: var(--ink); color: #111416; font-weight: 500; white-space: nowrap; transition: background 0.15s; }
+.button:hover:not(:disabled) { background: #d9dde0; }
 .showAll { display: inline-block; margin-top: 16px; padding: 6px 0; color: var(--muted); }
 .showAll:hover { color: var(--ink); }
 .button:disabled { background: var(--raised); color: var(--muted); }

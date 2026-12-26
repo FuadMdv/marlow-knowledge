@@ -37,7 +37,7 @@ function Pair({ item, pager }: { item: Disagreement; pager: React.ReactNode }) {
   const settling = useSettling(item);
   const { choice, setChoice, isDeciding, error } = settling;
   return (
-    <section aria-label={item.label}>
+    <section className={styles.pair} aria-label={item.label}>
       <SettlingHead item={item} settling={settling} isMain>{pager}</SettlingHead>
       <div className={styles.sheets}>
         {statementsOf(item).map((statement) => (

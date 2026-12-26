@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import styles from "./AskField.module.css";
 import { EXAMPLES, useAsk } from "./useAsk";
 
-/** The small question field in the head of a page. */
+/** The question field of the home page. The slash key opens it from anywhere on the page. */
 export function AskField() {
   const input = useRef<HTMLInputElement>(null);
   const { draft, setDraft, ask, isAsking, error } = useAsk();
@@ -22,8 +22,8 @@ export function AskField() {
 
   return (
     <form className={styles.ask} aria-busy={isAsking} onSubmit={(event) => { event.preventDefault(); ask(draft); }}>
-      <Search size={18} strokeWidth={1.75} />
-      <input ref={input} aria-label="Ask the documents" placeholder="Ask the documents" maxLength={400} value={draft} onChange={(event) => setDraft(event.target.value)} />
+      <Search size={22} strokeWidth={1.75} />
+      <input ref={input} aria-label="Ask the documents" placeholder="Ask anything the documents know" maxLength={400} value={draft} onChange={(event) => setDraft(event.target.value)} />
       {draft || isAsking ? (
         <button className={styles.send} disabled={isAsking} aria-label="Ask">
           {isAsking ? <LoaderCircle className={styles.spinner} size={18} strokeWidth={1.75} /> : <ArrowUp size={18} strokeWidth={1.75} />}

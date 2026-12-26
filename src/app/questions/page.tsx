@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { DayOfQuestions } from "@/components/DayOfQuestions";
 import { Filter } from "@/components/Filter";
+import { QuestionsChart } from "@/components/QuestionsChart";
 import { RepeatedQuestions } from "@/components/RepeatedQuestions";
 import { formatDay } from "@/lib/clock";
 import { getMarlow } from "@/server";
@@ -44,6 +45,7 @@ export default async function Questions({ searchParams }: { searchParams: Promis
           ]} />
         )}
       </header>
+      <QuestionsChart days={activity.days} questionCount={activity.questionCount} answeredCount={activity.answeredCount} />
       <RepeatedQuestions rows={shown} />
       {shown.length < rows.length && (
         <Link className="showAll" scroll={false} href={`/questions?${chosen ? `state=${chosen}&` : ""}all=1`}>Show all {rows.length}</Link>
