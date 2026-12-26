@@ -2,19 +2,8 @@
 .oldest a { color: var(--mint); }
 
 .sheets { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 30px 20px; margin-top: 28px; }
-.sheet { display: block; }
-/* A page of paper. It is cut at the bottom, as if it went on. */
-.paper { display: block; height: 196px; margin-bottom: 14px; padding: 20px 20px 0; border-radius: 8px 8px 4px 4px; background: #e6eaec; color: #3d444a; overflow: hidden; line-height: 1.5; transition: transform 0.18s; }
-.paper > span { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 7; }
-.paper mark { background: var(--mint); color: #08130e; }
-.sheet:hover .paper { transform: translateY(-4px); }
-.sheet strong { display: flex; gap: 9px; line-height: 1.35; }
-.sheet strong svg { margin-top: 2px; color: var(--muted); }
-.sheet small { display: block; margin: 3px 0 0 27px; color: var(--muted); font-size: 15px; }
 
 @media (max-width: 900px) {
   .oldest { font-size: 21px; }
   .sheets { grid-template-columns: minmax(0, 1fr); }
-  .paper { height: 152px; }
-  .paper > span { -webkit-line-clamp: 5; }
 }
