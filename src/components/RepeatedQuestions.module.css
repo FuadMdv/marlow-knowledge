@@ -1,5 +1,5 @@
 .start { color: var(--green); }
-.questions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.questions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .questions > li:first-child { grid-column: span 2; }
 
 .question { display: flex; flex-direction: column; height: 100%; min-height: 246px; padding: 20px 24px; transition: border-color 0.15s, transform 0.18s; }

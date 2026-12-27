@@ -16,7 +16,7 @@ const STATES = [
 ] as const;
 
 /** The most asked questions come first; the rest open on request. */
-const ROWS_AT_FIRST = 8;
+const ROWS_AT_FIRST = 3;
 
 /** What do people ask again and again? A single day shows its questions one by one. */
 export default async function Questions({ searchParams }: { searchParams: Promise<{ day?: string; state?: string; all?: string }> }) {
