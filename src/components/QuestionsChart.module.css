@@ -7,7 +7,7 @@
 .chart header p strong { margin-right: 4px; font-size: 38px; line-height: 1.2; letter-spacing: -0.03em; }
 .legend { display: flex; align-items: center; gap: 8px; color: var(--muted); }
 
-.chart i { background: #454c53; }
+.chart i { background: #c0c8c5; }
 .chart i[data-answered] { background: var(--mint); }
 .days a:is(:hover, :focus-visible) i { filter: brightness(1.18); }
 .legend i { width: 12px; height: 12px; border-radius: 3px; }
@@ -21,7 +21,7 @@
 .label { position: absolute; top: calc(100% + 8px); left: 16%; color: var(--muted); font-size: 14px; line-height: 1.3; white-space: nowrap; }
 .days li:last-child .label { left: auto; right: 16%; color: var(--ink); }
 
-.tooltip { position: absolute; z-index: 2; bottom: 12px; left: calc(100% + 6px); display: none; padding: 8px 12px; border: 1px solid #3a3f44; border-radius: 8px; background: #24282c; font-size: 14px; line-height: 1.4; white-space: nowrap; pointer-events: none; }
+.tooltip { position: absolute; z-index: 2; bottom: 12px; left: calc(100% + 6px); display: none; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); font-size: 14px; line-height: 1.4; white-space: nowrap; pointer-events: none; }
 .tooltip[data-side="left"] { left: auto; right: calc(100% + 6px); }
 .tooltip strong { display: block; }
 .days a:is(:hover, :focus-visible) .tooltip { display: block; }

@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, EqualNot } from "lucide-react";
 import { useState } from "react";
 import type { Disagreement } from "@/server/views/disagreements";
 import styles from "./FaceOff.module.css";
@@ -46,6 +46,7 @@ function Pair({ item, pager }: { item: Disagreement; pager: React.ReactNode }) {
             onChoose={isDeciding ? () => setChoice(statement.statementId) : undefined}
           />
         ))}
+        {statementsOf(item).length === 2 && <span className={styles.differ} aria-hidden="true"><EqualNot size={24} strokeWidth={1.75} /></span>}
       </div>
       {error && <p role="alert">{error}</p>}
     </section>

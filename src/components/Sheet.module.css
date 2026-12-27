@@ -1,9 +1,9 @@
-/* A sheet is paper on the dark desk, with the marker over the words in question. */
-.sheet { --ink: #111416; --muted: #5b636b; --line: #dde1e4; display: flex; flex-direction: column; padding: 20px 26px 16px; border-radius: var(--radius-card); background: #f7f8f9; color: var(--ink); }
+/* A sheet is one half of the page, with the marker over the words in question. */
+.sheet { display: flex; flex-direction: column; padding: 20px 26px 16px; border-radius: var(--radius-card); background: var(--card); color: var(--ink); }
 label.sheet { cursor: pointer; }
 label.sheet:hover { background: #fff; }
-label.sheet[data-chosen="true"] { background: #fff; box-shadow: 0 0 0 3px var(--mint); }
-.sheet:has(:focus-visible) { outline: 2px solid var(--mint); outline-offset: 2px; }
+label.sheet[data-chosen="true"] { box-shadow: inset 0 0 0 3px var(--mint); }
+.sheet:has(:focus-visible) { outline: 2px solid var(--green); outline-offset: 2px; }
 
 .title { display: flex; align-items: center; gap: 10px; color: var(--muted); }
 .title strong { margin-right: auto; }
@@ -11,9 +11,9 @@ label.sheet[data-chosen="true"] { background: #fff; box-shadow: 0 0 0 3px var(--
 .right { display: flex; align-items: center; gap: 6px; color: #0c7a52; font-weight: 500; }
 
 /* The sentence stands in the middle of its page, however tall the page is. */
-.passage { margin: auto 0; padding: 16px 0; color: #6a727a; line-height: 1.5; }
+.passage { margin: auto 0; padding: 16px 0; color: var(--muted); line-height: 1.5; }
 .passage > span { display: block; }
-.passage .quote { margin: 4px 0 10px; color: var(--ink); font-size: clamp(24px, 1.95vw, 32px); font-weight: 500; line-height: 1.3; letter-spacing: -0.02em; text-wrap: pretty; }
+.passage .quote { margin: 4px 0 10px; color: var(--ink); font-size: clamp(24px, 2.35vw, 38px); font-weight: 500; line-height: 1.3; letter-spacing: -0.02em; text-wrap: pretty; }
 .quote mark { white-space: nowrap; padding: 0 6px; margin-inline: -4px; border-radius: 8px; background: var(--mint); color: inherit; }
 
 .foot { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.35; }

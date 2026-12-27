@@ -8,8 +8,8 @@
 .calendar a { display: flex; flex-direction: column; justify-content: space-between; height: clamp(76px, (100dvh - 290px) / 6, 104px); padding: 9px 11px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); }
 .calendar a[data-quiet] { border-color: transparent; background: none; color: var(--muted); }
 .calendar a:hover { background: var(--raised); }
-.calendar a[aria-current] { border-color: var(--mint); background: var(--raised); }
-.icons { display: flex; gap: 6px; min-height: 20px; color: var(--mint); }
+.calendar a[aria-current] { border-color: var(--green); background: var(--raised); }
+.icons { display: flex; gap: 6px; min-height: 20px; color: var(--green); }
 .icons [data-failed], .key [data-failed] { color: var(--red); }
 .key { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; color: var(--muted); font-size: 15px; }
 .key li { display: flex; align-items: center; gap: 8px; }

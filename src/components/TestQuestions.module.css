@@ -1,8 +1,8 @@
 .kinds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .kinds button { display: grid; align-content: start; padding: 18px 20px; color: var(--text); transition: background 0.15s; }
 .kinds button:hover { background: var(--raised); }
-.kinds button[aria-pressed="true"] { border-color: var(--mint); background: var(--raised); }
-.kinds svg { color: var(--mint); }
+.kinds button[aria-pressed="true"] { border-color: var(--green); background: var(--raised); }
+.kinds svg { color: var(--green); }
 .kinds strong { margin-top: 16px; font-size: 34px; line-height: 1.15; letter-spacing: -0.035em; }
 .kinds small { color: var(--muted); font-size: 18px; letter-spacing: 0; }
 .kinds span { margin-top: 4px; }
@@ -12,7 +12,7 @@
 .tests small { color: var(--muted); font-size: 15px; }
 .tests strong { margin-top: 2px; font-size: 18px; }
 /* The words of the document, lit as in an answer. */
-.tests q { margin-top: 8px; color: var(--mint); text-wrap: pretty; }
+.tests q { margin-top: 8px; color: var(--green); text-wrap: pretty; }
 .tests li > span { display: flex; align-items: center; gap: 7px; margin-top: 10px; color: var(--muted); font-size: 15px; }
 .tests [data-failed] { color: var(--red); }
 

@@ -2,6 +2,10 @@
 .pager { display: flex; align-items: center; gap: 10px; color: var(--muted); white-space: nowrap; }
 .agreed { color: var(--muted); }
 
-.sheets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 16px; }
+.sheets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 1px; position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: var(--line); }
+.sheets > :not(.differ) { min-height: 440px; padding: 28px 44px 22px; border-radius: 0; }
+/* Two values that should be one. */
+.differ { position: absolute; top: 40px; left: 50%; display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--line); border-radius: 50%; background: var(--ground); color: var(--ink); translate: -50% -50%; }
 
-@media (max-width: 900px) { .sheets { gap: 12px; } }
+@media (max-width: 900px) { .sheets > :not(.differ) { min-height: 0; padding: 22px 18px; }
+  .differ { display: none; } }

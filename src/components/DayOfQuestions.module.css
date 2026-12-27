@@ -4,7 +4,7 @@
 .questions time { padding-top: 3px; color: var(--muted); }
 .questions a { color: var(--ink); font-size: 20px; line-height: 1.35; letter-spacing: -0.01em; }
 .questions a::after { content: ""; position: absolute; inset: 0; }
-.questions li:hover a { color: var(--mint); }
+.questions li:hover a { color: var(--green); }
 .questions p { max-width: 640px; margin-top: 4px; }
 .questions li > span { padding-top: 3px; text-align: right; }
 .questions small { display: block; margin-top: 4px; color: var(--muted); font-size: 15px; }

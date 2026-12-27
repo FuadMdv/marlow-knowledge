@@ -1,1 +1,1 @@
-.initials { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border: 1px solid #3a3f44; border-radius: 18px; background: var(--raised); color: var(--ink); font-size: 14px; }
+.initials { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 18px; background: var(--raised); color: var(--ink); font-size: 14px; }

@@ -1,13 +1,13 @@
 .sheet { display: flex; flex-direction: column; min-height: 380px; padding: 28px 32px 24px; }
 .sheet header { display: flex; align-items: center; gap: 10px; color: var(--muted); }
 .sheet header span { margin-left: auto; text-align: right; }
-.sheet blockquote { margin: 22px 0 24px; color: #a9b0b7; font-size: 18px; line-height: 1.55; }
+.sheet blockquote { margin: 22px 0 24px; color: var(--muted); font-size: 18px; line-height: 1.55; }
 .sheet blockquote p + p { margin-top: 10px; }
-.sheet mark { background: none; color: var(--mint); font-size: 34px; line-height: 1.26; letter-spacing: -0.02em; }
+.sheet mark { background: none; color: var(--green); font-size: 34px; line-height: 1.26; letter-spacing: -0.02em; }
 .sheet footer { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; line-height: 1.35; }
 .sheet footer strong { display: block; }
 .sheet footer a { display: flex; align-items: center; gap: 8px; margin-left: auto; color: var(--ink); font-size: 16px; }
-.sheet footer a:hover { color: var(--mint); }
+.sheet footer a:hover { color: var(--green); }
 
 @media (max-width: 900px) {
   .sheet { min-height: 0; padding: 18px; }

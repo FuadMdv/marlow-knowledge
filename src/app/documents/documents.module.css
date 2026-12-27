@@ -1,5 +1,5 @@
 .oldest { max-width: 900px; margin-top: 6px; color: var(--ink); font-size: 26px; line-height: 1.32; letter-spacing: -0.02em; text-wrap: balance; }
-.oldest a { color: var(--mint); }
+.oldest a { color: var(--green); }
 
 .sheets { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 30px 20px; margin-top: 28px; }
 

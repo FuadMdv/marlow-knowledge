@@ -3,7 +3,7 @@
 .complaints li + li { margin-top: 28px; }
 .complaints blockquote { color: var(--ink); font-size: 22px; line-height: 1.4; letter-spacing: -0.015em; }
 .complaints p { margin-top: 8px; color: var(--muted); }
-.complaints a { color: var(--text); text-decoration: underline; text-decoration-color: #4a5157; text-underline-offset: 4px; }
-.complaints a:hover { color: var(--mint); }
+.complaints a { color: var(--text); text-decoration: underline; text-decoration-color: #aeb6b4; text-underline-offset: 4px; }
+.complaints a:hover { color: var(--green); }
 
 @media (max-width: 900px) { .complaints { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 32px; } }

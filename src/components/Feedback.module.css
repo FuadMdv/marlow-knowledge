@@ -1,6 +1,6 @@
 .feedback { display: flex; flex-direction: column; padding-top: 32px; }
 .feedback > p { margin-top: 4px; color: var(--muted); }
 .feedback .thanks { display: flex; align-items: center; gap: 8px; color: var(--text); }
-.thanks svg { color: var(--mint); }
+.thanks svg { color: var(--green); }
 .feedback > div, .feedback form { display: flex; gap: 10px; margin-top: 14px; }
 .feedback input { flex: 1; }

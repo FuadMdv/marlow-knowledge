@@ -2,7 +2,7 @@
 .ask h1 { margin-bottom: 24px; font-size: 40px; }
 .recent li { display: flex; align-items: baseline; gap: 20px; padding: 15px 0; border-top: 1px solid var(--line); color: var(--muted); }
 .recent a { margin-right: auto; color: var(--ink); font-size: 18px; }
-.recent a:hover { color: var(--mint); }
+.recent a:hover { color: var(--green); }
 .pages { margin-top: 44px; }
 .pages h2 { margin-bottom: 16px; font-size: 18px; color: var(--muted); }
 .pages ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
