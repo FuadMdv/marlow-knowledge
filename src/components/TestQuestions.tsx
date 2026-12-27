@@ -22,7 +22,7 @@ type Test = {
   problems: string[];
 };
 
-const TESTS_AT_FIRST = 6;
+const TESTS_AT_FIRST = 4;
 
 /** What is tested and how much of it passes. The chosen kind shows its questions with the words each answer rests on. */
 export function TestQuestions({ tests }: { tests: Test[] }) {

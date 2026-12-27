@@ -73,7 +73,7 @@ export async function documentUseView(marlow: Marlow, person: Person, source?: S
 }
 export type DocumentUse = Awaited<ReturnType<typeof documentUseView>>[number];
 
-/** A document to read, with the questions that each passage has answered and the facts that are compared with others. */
+/** A document to read, with the questions it has answered and the facts that are compared with others. */
 export async function documentReadingView(marlow: Marlow, person: Person, id: string) {
   const document = await documentView(marlow, person, id);
   const chunkById = new Map((await marlow.index.readableBy(person, marlow.now())).chunks.map((chunk) => [chunk.id, chunk]));
@@ -83,16 +83,23 @@ export async function documentReadingView(marlow: Marlow, person: Person, id: st
       citations.map(({ chunkId, quote }) => ({ chunkId, quote: plainQuote(quote), question, answerId })),
     ),
   );
+  const ownUses = uses.filter(({ chunkId }) => document.passages.some((passage) => passage.chunkId === chunkId));
   return {
     ...document,
+    /** The questions this document has answered, the most frequent first, with the words that did it. */
+    asked: [...Map.groupBy(ownUses, ({ question }) => question)]
+      .map(([question, of]) => ({
+        question,
+        answerId: of.at(-1)!.answerId,
+        answerCount: new Set(of.map(({ answerId }) => answerId)).size,
+        uses: [...new Map(of.map(({ chunkId, quote }) => [`${chunkId} ${quote}`, { chunkId, quote }])).values()],
+      }))
+      .sort((a, b) => b.answerCount - a.answerCount),
     passages: document.passages.map((passage) => {
       const own = uses.filter(({ chunkId }) => chunkId === passage.chunkId);
       return {
         ...passage,
         quotes: [...new Set(own.map(({ quote }) => quote))],
-        questions: [...Map.groupBy(own, ({ question }) => question)].map(([question, asked]) => ({
-          question, latestAnswerId: asked.at(-1)!.answerId, answerCount: new Set(asked.map(({ answerId }) => answerId)).size,
-        })),
         facts: document.facts
           .filter(({ chunkId }) => chunkId === passage.chunkId)
           .map(({ factKey, scope, value }) => ({ id: `${factKey}:${scope}`, label: factDefinition(factKey)!.label, valueText: factDefinition(factKey)!.show(value) })),

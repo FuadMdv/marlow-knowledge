@@ -41,8 +41,8 @@ async function everythingFor(marlow: Marlow, reader: Person) {
   const documents = await documentListView(marlow, reader);
   // The ids of answers are random, so only what the reader reads is compared.
   const readings = await Promise.all(documents.map(async ({ id }) => {
-    const { passages, ...document } = await documentReadingView(marlow, reader, id);
-    return { ...document, passages: passages.map(({ questions: own, ...passage }) => ({ ...passage, questions: own.map(({ question, answerCount }) => ({ question, answerCount })) })) };
+    const { asked, ...document } = await documentReadingView(marlow, reader, id);
+    return { ...document, asked: asked.map(({ question, answerCount, uses }) => ({ question, answerCount, uses })) };
   }));
   return {
     answers, documents, readings,
