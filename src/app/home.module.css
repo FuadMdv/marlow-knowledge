@@ -1,9 +1,15 @@
-.home { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
-.home header p { color: var(--muted); }
-.home > header h1 { font-size: 40px; letter-spacing: -0.04em; }
-.home > header { padding-top: 10px; }
-.home > section { margin-top: 8px; }
+.home { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.home > header { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; }
+.home > header h1 { font-size: 34px; letter-spacing: -0.035em; }
+.home > header p { color: var(--muted); white-space: nowrap; }
+.home > section { min-width: 0; }
+
+.filesHead { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px 2px; }
+.filesHead h2 { font-size: 18px; letter-spacing: -0.015em; }
+.filesHead a { padding: 4px 14px; border: 1px solid var(--line); border-radius: 16px; color: var(--ink); }
+.filesHead a:hover { background: var(--raised); }
 
 @media (max-width: 900px) {
-  .home > header h1 { font-size: 32px; }
+  .home > header { display: block; }
+  .home > header h1 { font-size: 30px; }
 }

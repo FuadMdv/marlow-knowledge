@@ -55,14 +55,15 @@ svg { flex: none; }
 .iconButton:hover:not(:disabled) { background: var(--raised); }
 .iconButton:disabled { color: #a3aba8; }
 
-.shell { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100dvh; }
-.page { min-width: 0; width: 100%; max-width: 1480px; padding: 22px 24px 20px; border-left: 1px solid var(--line); }
+.shell { display: grid; grid-template-columns: 72px 272px minmax(0, 1fr); min-height: 100dvh; }
+.page { min-width: 0; width: 100%; max-width: 1480px; padding: 22px 24px 20px; }
 .pageHead { display: flex; align-items: start; justify-content: space-between; gap: 24px; margin-bottom: 20px; }
 .pageHead p { margin-top: 2px; color: var(--muted); }
 
+@media (max-width: 1180px) { .shell { grid-template-columns: 72px minmax(0, 1fr); } }
 @media (max-width: 900px) {
   .shell { display: block; }
-  .page { padding: 18px 16px 32px; border-left: 0; }
+  .page { padding: 18px 16px 32px; }
   .pageHead { flex-direction: column; gap: 16px; }
   h1 { font-size: 28px; }
 }

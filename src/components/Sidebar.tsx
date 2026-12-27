@@ -17,6 +17,7 @@ type Props = {
   unansweredCount: number;
 };
 
+/** A narrow rail of icons. A name shows beside its icon under the pointer. On a phone the menu opens with all names. */
 export function Sidebar({ company, people, personId, disagreementCount, unansweredCount }: Props) {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
@@ -25,14 +26,14 @@ export function Sidebar({ company, people, personId, disagreementCount, unanswer
   const { isAdmin } = people.find(({ id }) => id === personId)!;
   const item = (href: string, label: string, Icon: LucideIcon, count = 0) => (
     <Link href={href} className={styles.item} aria-current={(href === "/" ? pathname === "/" : pathname.startsWith(href)) ? "page" : undefined} onClick={close}>
-      <Icon size={18} strokeWidth={1.75} />{label}{count > 0 && <span>{count}</span>}
+      <Icon size={20} strokeWidth={1.75} /><em>{label}</em>{count > 0 && <span>{count}</span>}
     </Link>
   );
 
   return (
     <header className={styles.sidebar}>
       <div className={styles.top}>
-        <Link href="/" className={styles.brand} onClick={close}>
+        <Link href="/" className={styles.brand} aria-label={`Marlow, ${company}`} onClick={close}>
           <span className={styles.mark}><Quote size={17} strokeWidth={1.75} fill="currentColor" /></span>
           <span><strong>Marlow</strong><small>{company}</small></span>
         </Link>

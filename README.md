@@ -4,7 +4,7 @@ Pellworth Mechanical repairs commercial heating and cooling. Its rules are sprea
 some of them disagree. Marlow answers a question with exact quotes, shows a person only what they may open anyway, and
 tells the owners when two documents say different things. The company, its people and all documents are made up.
 
-![Home: ask the documents, and settle what two of them say differently](docs/home.png)
+![Home: the library in folders, two documents that say different things, and the documents people rely on](docs/home.png)
 
 | Page | Its question |
 | --- | --- |
@@ -16,7 +16,7 @@ tells the owners when two documents say different things. The company, its peopl
 | Documents | Which texts should someone read again? Those that answers use and that are old or say something different stand as pages, the others as a list. Each opens for reading with the quoted words marked; a question beside it leaves only its own words lit |
 | Sync, Quality | For the knowledge manager: is the index current, night by night, and which tests pass? |
 
-The switch at the foot of the menu shows the same screens to eight people.
+The switch at the foot of the rail shows the same screens to eight people.
 
 ## Run it
 

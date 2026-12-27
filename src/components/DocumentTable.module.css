@@ -1,0 +1,19 @@
+.table { width: 100%; border-collapse: collapse; text-align: left; }
+.table th { height: 40px; color: var(--muted); font-weight: 400; }
+.table td { height: 52px; border-top: 1px solid var(--line); color: var(--muted); }
+.table :is(th, td) { padding: 0 18px 0 0; white-space: nowrap; }
+.table :is(th, td):first-child { padding-left: 18px; }
+.table tbody tr { position: relative; }
+.table tbody tr:hover { background: var(--raised); }
+.table a { color: var(--ink); font-weight: 500; }
+.table a::after { content: ""; position: absolute; inset: 0; }
+.table td > i { display: inline-grid; place-items: center; width: 34px; height: 34px; margin-right: 13px; border-radius: 10px; background: var(--ground); color: var(--green); vertical-align: middle; }
+.table b { display: inline-block; width: 32px; color: var(--ink); font-weight: 500; }
+.table td > span { display: inline-block; width: 110px; height: 8px; border-radius: 4px; background: var(--ground); }
+.table td > span i { display: block; height: 100%; border-radius: 4px; background: var(--mint); }
+
+@media (max-width: 900px) {
+  .table :is(th, td):is(:nth-child(2), :nth-child(3)), .table td > span { display: none; }
+  .table th:last-child { font-size: 0; }
+  .table td:first-child { max-width: 270px; overflow: hidden; text-overflow: ellipsis; }
+}
