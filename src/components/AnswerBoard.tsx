@@ -26,29 +26,31 @@ export function AnswerBoard({ answer }: { answer: AnswerView }) {
   if (!lines.length || !selected) return <NoAnswer answer={answer} />;
 
   return (
-    <div className={styles.board}>
-      <div>
-        <Verdict answer={answer} />
-        <ol className={styles.lines}>
-          {lines.map((line, index) => {
-            const { document } = line.passage;
-            const Icon = SOURCE_ICON[document.source];
-            return (
-              <li key={index}>
-                <button aria-pressed={line.quote === selected.quote && line.passage.chunkId === selected.passage.chunkId} onClick={() => setSelected(line)}>
-                  <strong>{line.text}</strong>
-                  <span><Icon size={16} strokeWidth={1.75} />{document.title}</span>
-                </button>
-              </li>
-            );
-          })}
-        </ol>
-      </div>
-      <div className={styles.source}>
+    <div className="stack">
+      <div className={`split ${styles.board}`}>
+        <div>
+          <Verdict answer={answer} />
+          <ol className={styles.lines}>
+            {lines.map((line, index) => {
+              const { document } = line.passage;
+              const Icon = SOURCE_ICON[document.source];
+              return (
+                <li key={index}>
+                  <button aria-pressed={line.quote === selected.quote && line.passage.chunkId === selected.passage.chunkId} onClick={() => setSelected(line)}>
+                    <strong>{line.text}</strong>
+                    <span><Icon size={16} strokeWidth={1.75} />{document.title}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
         <SourceSheet selection={selected} />
+      </div>
+      <div className="split">
+        <SearchedDocuments answer={answer} selected={selected.passage} onSelect={(passage) => setSelected({ quote: "", passage })} />
         <Feedback answer={answer} />
       </div>
-      <SearchedDocuments answer={answer} selected={selected.passage} onSelect={(passage) => setSelected({ quote: "", passage })} />
     </div>
   );
 }
@@ -73,7 +75,7 @@ function Verdict({ answer: { state, contradictions } }: { answer: AnswerView }) 
 function NoAnswer({ answer }: { answer: AnswerView }) {
   const { state, nearest } = answer;
   return (
-    <div className={styles.board}>
+    <div className={`split ${styles.board}`}>
       <section className={styles.noAnswer}>
         <h2>{state === "outdated" ? "The document has changed since" : "Not in the documents"}</h2>
         <p>

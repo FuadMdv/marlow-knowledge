@@ -1,25 +1,31 @@
+import { CircleHelp } from "lucide-react";
 import Link from "next/link";
 import { formatDay } from "@/lib/clock";
 import type { RepeatedQuestion } from "@/server/views/activity";
+import { Meter } from "./Meter";
 import { SOURCE_ICON } from "./sources";
-import styles from "./RepeatedQuestions.module.css";
 
-const WITHOUT_SOURCE = { answered: "", passages: "Passages only", not_found: "No document says this yet", outdated: "The document has changed" };
+const WITHOUT_SOURCE = { answered: "Answered", passages: "Passages only", not_found: "No document says this yet", outdated: "The document has changed" };
 
-/** A card for each question with its answer. The most asked one is the largest. */
-export function RepeatedQuestions({ rows }: { rows: RepeatedQuestion[] }) {
-  if (!rows.length) return <p>No questions yet. <Link className={styles.start} href="/ask">Ask the first one</Link></p>;
-  return <ul className={styles.questions}>{rows.map((row) => <li key={row.key}><Question row={row} /></li>)}</ul>;
-}
-
-function Question({ row: { latest: { id, question, state, answer, source, askedAt }, timesAsked } }: { row: RepeatedQuestion }) {
-  const Icon = source && SOURCE_ICON[source.source];
+/** Each question once, with the document that answers it. The bar shows how often it was asked. */
+export function RepeatedQuestions({ rows, most }: { rows: RepeatedQuestion[]; most: number }) {
+  if (!rows.length) return <p>No questions yet. <Link href="/ask">Ask the first one</Link></p>;
   return (
-    <Link className={`card ${styles.question}`} href={`/ask/${id}`} data-missing={state === "not_found" || undefined}>
-      <span className={styles.count}><b>{timesAsked}</b> {timesAsked === 1 ? "time" : "times"}, last on {formatDay(askedAt)}</span>
-      <strong>{question}</strong>
-      <p>{state === "answered" ? answer : WITHOUT_SOURCE[state]}</p>
-      {state === "answered" && Icon && <small><Icon size={17} strokeWidth={1.75} />{source.title}</small>}
-    </Link>
+    <table className="table">
+      <thead><tr><th>Question</th><th>Answer comes from</th><th>Last asked</th><th>Times asked</th></tr></thead>
+      <tbody>
+        {rows.map(({ key, timesAsked, latest: { id, question, state, source, askedAt } }) => {
+          const Icon = state === "answered" && source ? SOURCE_ICON[source.source] : CircleHelp;
+          return (
+            <tr key={key}>
+              <td><span><i className="iconTile"><Icon size={17} strokeWidth={1.75} /></i><Link href={`/ask/${id}`}>{question}</Link></span></td>
+              <td>{state === "answered" && source ? source.title : WITHOUT_SOURCE[state]}</td>
+              <td>{formatDay(askedAt)}</td>
+              <td><Meter value={timesAsked} most={most} /></td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
   );
 }

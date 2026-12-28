@@ -31,7 +31,7 @@ export function DayOfQuestions({ activity: { days, questions }, day }: { activit
           {step(1, "Next day", ChevronRight)}
         </div>
       </header>
-      <ol className={styles.questions}>
+      <ol className={`card ${styles.questions}`}>
         {ofDay.map(({ id, question, answer, state, source, askedBy, askedAt }) => (
           <li key={id}>
             <time dateTime={askedAt}>{formatTime(askedAt)}</time>

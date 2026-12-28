@@ -1,8 +1,9 @@
 .steps { display: flex; align-items: center; gap: 8px; }
 .steps :global(.iconButton) { width: 44px; height: 44px; }
-.questions li { position: relative; display: grid; grid-template-columns: 110px minmax(0, 1fr) 250px; gap: 0 28px; padding: 20px 0; border-top: 1px solid var(--line); }
+.questions li { position: relative; display: grid; grid-template-columns: 110px minmax(0, 1fr) 250px; gap: 0 28px; padding: 18px 22px; }
+.questions li + li { border-top: 1px solid var(--line); }
 .questions time { padding-top: 3px; color: var(--muted); }
-.questions a { color: var(--ink); font-size: 20px; line-height: 1.35; letter-spacing: -0.01em; }
+.questions a { color: var(--ink); font-size: 18px; font-weight: 500; line-height: 1.35; letter-spacing: -0.01em; }
 .questions a::after { content: ""; position: absolute; inset: 0; }
 .questions li:hover a { color: var(--green); }
 .questions p { max-width: 640px; margin-top: 4px; }

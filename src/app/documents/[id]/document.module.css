@@ -1,9 +1,0 @@
-.document { padding: 6px 0 40px; }
-.document header { max-width: 760px; margin-bottom: 26px; }
-.document h1 { font-size: 40px; text-wrap: balance; }
-.document header p { margin-top: 8px; color: var(--muted); }
-
-@media (max-width: 900px) {
-  .document { padding-top: 4px; }
-  .document h1 { font-size: 30px; }
-}

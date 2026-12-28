@@ -1,4 +1,4 @@
-import { DisagreementLedger } from "@/components/DisagreementLedger";
+import { Pair } from "@/components/FaceOff";
 import { getMarlow } from "@/server";
 import { currentPerson } from "@/server/session";
 import { agreedFactsView, disagreementListView } from "@/server/views/disagreements";
@@ -21,24 +21,22 @@ export default async function Disagreements() {
         </div>
       </header>
       <div className={styles.items}>
-        {open.map((item, index) => <DisagreementLedger key={`${person.id}-${item.id}`} item={item} isMain={index === 0} />)}
+        {open.map((item, index) => <Pair key={`${person.id}-${item.id}`} item={item} isMain={index === 0} showsAll />)}
+        {decided.length > 0 && (
+          <details className={styles.decided}>
+            <summary>Show {decided.length} decided</summary>
+            <div className={styles.items}>{decided.map((item) => <Pair key={`${person.id}-${item.id}`} item={item} showsAll />)}</div>
+          </details>
+        )}
+        {agreed.length > 0 && (
+          <section className="card">
+            <header className="cardHead"><h2>{agreed.length} facts are the same everywhere</h2></header>
+            <ul className={styles.agreed}>
+              {agreed.map(({ id, label, scopeLabel, valueText }) => <li key={id}><span>{label}{scopeLabel && `, ${scopeLabel}`}</span><strong>{valueText}</strong></li>)}
+            </ul>
+          </section>
+        )}
       </div>
-      {decided.length > 0 && (
-        <details className={styles.more}>
-          <summary>Show {decided.length} decided</summary>
-          <div className={styles.items}>
-            {decided.map((item) => <DisagreementLedger key={`${person.id}-${item.id}`} item={item} />)}
-          </div>
-        </details>
-      )}
-      {agreed.length > 0 && (
-        <details className={styles.more} open={!items.length}>
-          <summary>Show the {agreed.length} that agree</summary>
-          <ul>
-            {agreed.map(({ id, label, scopeLabel, valueText }) => <li key={id}>{label}{scopeLabel && `, ${scopeLabel}`}<strong>{valueText}</strong></li>)}
-          </ul>
-        </details>
-      )}
     </>
   );
 }

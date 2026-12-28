@@ -35,7 +35,7 @@ export default async function Home() {
       <FaceOff key={person.id} items={open} />
       {mostUsed.length > 0 && (
         <section className="card">
-          <header className={styles.filesHead}><h2>Most used documents</h2><Link href="/documents">All {documents.length}</Link></header>
+          <header className="cardHead"><h2>Most used documents</h2><Link href="/documents">All {documents.length}</Link></header>
           <DocumentTable documents={mostUsed} />
         </section>
       )}

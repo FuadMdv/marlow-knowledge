@@ -1,4 +1,4 @@
-.feedback { display: flex; flex-direction: column; padding-top: 32px; }
+.feedback { display: flex; flex-direction: column; }
 .feedback > p { margin-top: 4px; color: var(--muted); }
 .feedback .thanks { display: flex; align-items: center; gap: 8px; color: var(--text); }
 .thanks svg { color: var(--green); }

@@ -1,18 +1,25 @@
-.box > p { margin: 14px 0 28px; color: var(--muted); }
-.form { display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 24px; }
+.box > p { margin: 14px 0 32px; color: var(--muted); text-align: center; }
+.form { display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 26px; border-radius: 22px; }
 .form:focus-within { border-color: #aeb6b4; }
 .form input { flex: 1; min-width: 0; height: 52px; border: 0; outline: 0; background: none; color: var(--ink); font-size: 22px; letter-spacing: -0.01em; }
 .form input::placeholder { color: var(--muted); opacity: 1; }
-.form button { min-height: 52px; padding: 0 24px; border-radius: 8px; }
+.form button { min-height: 52px; padding: 0 24px; border-radius: 14px; }
 .spinner { animation: turn 0.9s linear infinite; }
 @keyframes turn { to { rotate: 1turn; } }
-.box li { border-top: 1px solid var(--line); }
-.box li:last-child { border-bottom: 1px solid var(--line); }
-.box li button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; color: var(--ink); font-size: 18px; }
-.box li svg { color: var(--muted); }
-.box li button:hover, .box li button:hover svg { color: var(--green); }
+/* Three parts side by side once the person has asked something. */
+.ideas:has(> :nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ideas h2 { margin-bottom: 6px; color: var(--muted); font-weight: 400; }
+.ideas li + li { border-top: 1px solid var(--line); }
+.ideas li > :is(a, button) { display: flex; align-items: center; gap: 13px; width: 100%; min-height: 56px; padding: 8px 0; color: var(--ink); }
+.ideas li > button { justify-content: space-between; }
+.ideas li > a > :last-child { margin-left: auto; }
+.ideas small { color: var(--muted); font-size: 15px; white-space: nowrap; }
+.ideas li svg { color: var(--muted); }
+.ideas li i svg { color: var(--green); }
+.ideas li > :is(a, button):hover { color: var(--green); }
 
 @media (max-width: 900px) {
+  .ideas:has(> :nth-child(3)) { grid-template-columns: minmax(0, 1fr); }
   .form { flex-direction: column; align-items: stretch; padding: 8px 12px 12px; }
   .form input { flex: none; padding: 0 6px; font-size: 18px; }
 }

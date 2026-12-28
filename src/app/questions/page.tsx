@@ -16,7 +16,7 @@ const STATES = [
 ] as const;
 
 /** The most asked questions come first; the rest open on request. */
-const ROWS_AT_FIRST = 3;
+const ROWS_AT_FIRST = 6;
 
 /** What do people ask again and again? A single day shows its questions one by one. */
 export default async function Questions({ searchParams }: { searchParams: Promise<{ day?: string; state?: string; all?: string }> }) {
@@ -46,10 +46,11 @@ export default async function Questions({ searchParams }: { searchParams: Promis
         )}
       </header>
       <QuestionsChart days={activity.days} questionCount={activity.questionCount} answeredCount={activity.answeredCount} />
-      <RepeatedQuestions rows={shown} />
-      {shown.length < rows.length && (
-        <Link className="showAll" scroll={false} href={`/questions?${chosen ? `state=${chosen}&` : ""}all=1`}>Show all {rows.length}</Link>
-      )}
+      <section className="card">
+        <header className="cardHead"><h2>Asked again and again</h2></header>
+        <RepeatedQuestions rows={shown} most={Math.max(...all.map(({ timesAsked }) => timesAsked))} />
+        {shown.length < rows.length && <Link className="more" scroll={false} href={`/questions?${chosen ? `state=${chosen}&` : ""}all=1`}>Show all {rows.length}</Link>}
+      </section>
     </>
   );
 }

@@ -32,7 +32,7 @@ export default async function Quality() {
         </div>
       </header>
       <TestQuestions tests={tests} />
-      <details className={styles.guards}>
+      <details className={`card ${styles.guards}`}>
         <summary>{guards.passed} of {guards.total} bad answers were stopped</summary>
         <ul>
           {guardResults.map(({ id, survived, passed }) => (

@@ -1,7 +1,7 @@
 .filter { display: flex; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
 .filter a { padding: 7px 14px; border-radius: 8px; color: var(--muted); white-space: nowrap; }
 .filter a:hover { color: var(--ink); }
-.filter a[aria-current] { background: var(--card); color: var(--ink); }
+.filter a[aria-current] { background: var(--ground); color: var(--ink); }
 .filter span { margin-left: 8px; color: var(--muted); }
 
 @media (max-width: 900px) { .filter { max-width: 100%; overflow-x: auto; } .filter a { padding: 7px 9px; font-size: 15px; } .filter span { margin-left: 5px; } }

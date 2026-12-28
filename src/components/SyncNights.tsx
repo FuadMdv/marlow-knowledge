@@ -1,6 +1,6 @@
 "use client";
 
-import { Moon, RefreshCw } from "lucide-react";
+import { RefreshCw } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
@@ -31,9 +31,9 @@ export function SyncNights({ title, dates, runs, chosen, chosenLabel }: Props) {
         <div><h1>{title}</h1><p>Last sync {formatDay(lastRun.startedAt)}, {formatTime(lastRun.startedAt)}</p></div>
         <SyncButton />
       </header>
-      <div className={styles.nights}>
+      <div className={`split ${styles.nights}`}>
         <section>
-          <h2><Moon size={18} strokeWidth={1.75} />{dates.filter((date) => newsOf(date).length).length} of {dates.length} nights brought changes</h2>
+          <h2>{dates.filter((date) => newsOf(date).length).length} of {dates.length} nights brought changes</h2>
           <ol className={styles.calendar}>
             {WEEKDAYS.map((name) => <li key={name} className={styles.weekday}>{name}</li>)}
             {dates.map((date) => {
@@ -58,7 +58,7 @@ export function SyncNights({ title, dates, runs, chosen, chosenLabel }: Props) {
             <li data-failed>Not complete</li>
           </ul>
         </section>
-        <section className={`card ${styles.night}`}>
+        <section className={styles.night}>
           <h2>{chosenLabel}</h2>
           <ul>{ofNight.map((run) => <Run key={run.id} run={run} />)}</ul>
           {ofNight.every((run) => !changesIn(run) && !run.problemCount) && <p>Nothing changed in any source.</p>}
@@ -75,7 +75,7 @@ function Run({ run: { source, changes, closedChanges, problemCount } }: { run: S
   const Icon = SOURCE_ICON[source];
   return (
     <li className={styles.run}>
-      <h3><Icon size={18} strokeWidth={1.75} />{SOURCE_LABEL[source]}</h3>
+      <h3><i className="iconTile"><Icon size={17} strokeWidth={1.75} /></i>{SOURCE_LABEL[source]}</h3>
       <div>
         {isLong ? <details><summary>{changes.length} documents {isFirstSync ? "added" : "changed"}</summary>{list}</details> : list}
         {closedChanges > 0 && <p>{closedChanges} {closedChanges === 1 ? "change" : "changes"} in documents closed to you</p>}

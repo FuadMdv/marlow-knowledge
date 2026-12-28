@@ -13,7 +13,7 @@ export function SearchedDocuments({ answer: { searched, passages, claims }, sele
   const closeIds = new Set(searched.filter(({ use }) => use === "found").map(({ id }) => id));
   const close = passages.filter(({ document }, index) => closeIds.has(document.id) && passages.findIndex((other) => other.document.id === document.id) === index);
   return (
-    <section className={styles.searched} data-wide={!claims.length}>
+    <section className={styles.searched}>
       <h2><Files size={18} strokeWidth={1.75} />{searched.length} documents searched, {quotedCount || "none"} quoted</h2>
       {claims.length > 0 && close.length > 0 && (
         <>

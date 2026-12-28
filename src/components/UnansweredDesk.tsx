@@ -9,6 +9,7 @@ import { formatDate, formatDay } from "@/lib/clock";
 import type { PassageView } from "@/server/views/documents";
 import type { GapView } from "@/server/views/gaps";
 import { messageOf, post } from "./api";
+import { Meter } from "./Meter";
 import styles from "./UnansweredDesk.module.css";
 
 type Item = GapView & { closest: PassageView | null };
@@ -18,14 +19,15 @@ type Props = { items: Item[]; documents: { id: string; title: string }[] };
 export function UnansweredDesk({ items, documents }: Props) {
   const [chosenKey, setChosenKey] = useState(items[0].key);
   const item = items.find(({ key }) => key === chosenKey) ?? items[0];
+  const most = Math.max(...items.map(({ timesAsked }) => timesAsked));
   return (
-    <div className={styles.desk}>
+    <div className={`split ${styles.desk}`}>
       <ul className={styles.list}>
         {items.map(({ key, question, timesAsked, status, suggestedOwner, suggestedOwnerId }) => (
           <li key={key}>
             <button aria-pressed={key === item.key} onClick={() => setChosenKey(key)}>
               <span><strong>{question}</strong>{status === "open" ? (suggestedOwnerId ? `For ${suggestedOwner}` : suggestedOwner) : status === "answered" ? "Has a document now" : "Set aside"}</span>
-              <span aria-label={`Asked ${timesAsked} times`}>{timesAsked}</span>
+              <Meter value={timesAsked} most={most} />
             </button>
           </li>
         ))}
@@ -52,7 +54,7 @@ function Decision({ item, documents }: { item: Item; documents: Props["documents
   };
 
   return (
-    <section className={`card ${styles.decision}`} aria-label={question}>
+    <section className={styles.decision} aria-label={question}>
       <p>{peopleAsked === 1 ? "One person asks" : `${peopleAsked} people ask`}, last on {formatDay(lastAskedAt)}</p>
       <h2>{question}</h2>
       {closest ? <ClosestText passage={closest} /> : <p>No document comes close.</p>}
@@ -86,7 +88,7 @@ function ClosestText({ passage: { document, text, chunkId, date } }: { passage: 
   return (
     <figure className={styles.closest}>
       <figcaption>The closest text, too far off to answer from</figcaption>
-      <blockquote>{[quote, ...after].join(" ")}</blockquote>
+      <blockquote><mark className="marked">{quote}</mark> {after.join(" ")}</blockquote>
       <Link href={`/documents/${document.id}#${encodeURIComponent(chunkId)}`}>{document.title}</Link>
       <span>{document.ownerName}, {formatDate(date)}</span>
     </figure>

@@ -9,10 +9,7 @@ import { Sheet } from "./Sheet";
 
 /** One statement for each value. Documents that agree share it, and a written rule speaks for it before a chat does. */
 function statementsOf({ sides }: Disagreement) {
-  return [...Map.groupBy(sides, ({ value }) => value).values()].map((group) => {
-    const main = group.find(({ document }) => document.kind === "page") ?? group[0];
-    return { ...main, isMarkedRight: group.some((side) => side.isMarkedRight) };
-  });
+  return [...Map.groupBy(sides, ({ value }) => value).values()].map((group) => group.find(({ document }) => document.kind === "page") ?? group[0]);
 }
 
 /** Documents that say different things, face to face. The arrows move to the next pair. */
@@ -33,20 +30,32 @@ export function FaceOff({ items }: { items: Disagreement[] }) {
   return <Pair key={item.id} item={item} pager={pager} />;
 }
 
-function Pair({ item, pager }: { item: Disagreement; pager: React.ReactNode }) {
+type PairProps = {
+  item: Disagreement;
+  pager?: React.ReactNode;
+  /** Shows every document that states the fact, also those that say the same. */
+  showsAll?: boolean;
+  isMain?: boolean;
+};
+
+/** One fact with its documents side by side. An owner chooses the right one here. */
+export function Pair({ item, pager, showsAll, isMain = true }: PairProps) {
+  const statements = showsAll ? item.sides : statementsOf(item);
   const settling = useSettling(item);
   const { choice, setChoice, isDeciding, error } = settling;
+  // Documents that state the same value are right together.
+  const rightValue = item.sides.find((side) => side.isMarkedRight || side.statementId === choice)?.value;
   return (
-    <section className={styles.pair} aria-label={item.label}>
-      <SettlingHead item={item} settling={settling} isMain>{pager}</SettlingHead>
+    <section className={styles.pair} id={encodeURIComponent(item.id)} aria-label={item.label}>
+      <SettlingHead item={item} settling={settling} isMain={isMain}>{pager}</SettlingHead>
       <div className={styles.sheets}>
-        {statementsOf(item).map((statement) => (
+        {statements.map((statement) => (
           <Sheet
-            key={statement.statementId} statement={statement} isRight={statement.isMarkedRight || choice === statement.statementId}
+            key={statement.statementId} statement={statement} isRight={statement.value === rightValue}
             onChoose={isDeciding ? () => setChoice(statement.statementId) : undefined}
           />
         ))}
-        {statementsOf(item).length === 2 && <span className={styles.differ} aria-hidden="true"><EqualNot size={24} strokeWidth={1.75} /></span>}
+        {statements.length === 2 && <span className={styles.differ} aria-hidden="true"><EqualNot size={24} strokeWidth={1.75} /></span>}
       </div>
       {error && <p role="alert">{error}</p>}
     </section>

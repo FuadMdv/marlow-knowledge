@@ -1,6 +1,6 @@
-.reader { display: grid; grid-template-columns: minmax(0, 1fr) 380px; align-items: start; gap: 44px; }
-/* A sheet with real margins, and the marker people know from paper. */
-.page { padding: 44px 56px 52px; border-radius: 10px 10px 4px 4px; background: var(--card); box-shadow: 0 1px 2px rgb(16 20 19 / 0.06); }
+/* A page with real margins, and the marker people know from paper. */
+.reader { grid-template-columns: minmax(0, 1fr) 372px; }
+.reader > .page { padding: 36px 48px 48px; }
 .page section { max-width: 700px; scroll-margin: 24px; transition: opacity 180ms; }
 .page section + section { margin-top: 34px; }
 .page h2 { margin-bottom: 8px; font-size: 22px; letter-spacing: -0.015em; }
@@ -12,27 +12,23 @@
 .warning { margin-top: 10px; color: var(--red); }
 .disputed { display: inline-block; margin-top: 10px; color: var(--red); text-decoration: underline; text-decoration-color: rgb(195 48 31 / 0.35); text-underline-offset: 4px; }
 
-.asked { position: sticky; top: 22px; }
-.asked h2 { margin-bottom: 10px; font-size: 18px; }
-.asked li { border-radius: 12px; }
-.asked li + li:not([data-open]) { box-shadow: 0 -1px var(--line); }
-.asked [data-open], .asked [data-open] + li:not([data-open]) { box-shadow: none; }
-.asked button { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 18px; width: 100%; padding: 16px; text-align: left; color: var(--ink); font-size: 18px; line-height: 1.35; }
-.asked b { font-size: 26px; font-weight: 500; letter-spacing: -0.03em; }
-.asked li:hover:not([data-open]) { color: var(--green); }
-.asked li:hover:not([data-open]) button { color: var(--green); }
-.asked [data-open] { background: var(--ink); }
-.asked [data-open] button { color: #fff; }
-.asked [data-open] b { color: var(--mint); }
-.asked li > a { display: block; padding: 0 16px 16px; color: var(--mint); }
+.reader > .asked { padding: 20px 14px; }
+.asked h2 { padding: 0 14px 10px; font-size: 18px; }
+.asked li { border-radius: 14px; }
+.asked button { display: grid; gap: 10px; width: 100%; padding: 14px; color: var(--ink); font-weight: 500; line-height: 1.35; }
+.asked li:hover { background: var(--raised); }
+.asked [data-open], .asked [data-open]:hover { background: var(--ink); }
+.asked [data-open] :is(button, b) { color: #fff; }
+.asked [data-open] :global(.meter) > span { background: #333b39; }
+.asked li > a { display: block; padding: 0 14px 14px; color: var(--mint); }
 
 @media (prefers-reduced-motion: no-preference) {
   .page mark { animation: draw 420ms ease-out backwards; }
   @keyframes draw { from { background-size: 0 100%; } to { background-size: 100% 100%; } }
 }
-@media (max-width: 1240px) { .reader { grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; } .page { padding: 32px 36px; } }
+@media (max-width: 1240px) { .reader { grid-template-columns: minmax(0, 1fr) 300px; } .reader > .page { padding: 28px 32px; } }
 @media (max-width: 900px) {
-  .reader { grid-template-columns: minmax(0, 1fr); gap: 22px; }
-  .asked { position: static; order: -1; }
-  .page { padding: 24px 18px 30px; }
+  .reader { grid-template-columns: minmax(0, 1fr); }
+  .reader > .asked { order: -1; padding: 14px 4px; }
+  .reader > .page { padding: 22px 18px 28px; }
 }

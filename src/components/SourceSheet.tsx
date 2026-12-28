@@ -13,11 +13,11 @@ export function SourceSheet({ selection: { quote, passage } }: { selection: Sele
   const { before, after } = splitPassage(text, quote);
   const Icon = SOURCE_ICON[document.source];
   return (
-    <article className={`card ${styles.sheet}`} aria-label="Source" aria-live="polite">
+    <article className={styles.sheet} aria-label="Source" aria-live="polite">
       <header><Icon size={18} strokeWidth={1.75} /><h2>{document.title}</h2><span>{heading}</span></header>
       <blockquote>
         {before.map((line, index) => <p key={index}>{line}</p>)}
-        {quote && <p><mark>{quote}</mark></p>}
+        {quote && <p><mark className="marked">{quote}</mark></p>}
         {after.map((line, index) => <p key={index}>{line}</p>)}
       </blockquote>
       <footer>

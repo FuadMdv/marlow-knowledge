@@ -26,10 +26,10 @@ export function Feedback({ answer: { id, feedback, isYours } }: { answer: Answer
   };
 
   if (!isYours) {
-    return feedback && (
+    return (
       <section className={styles.feedback}>
-        <h2>{feedback.isHelpful ? "It helped the reader" : "It did not help the reader"}</h2>
-        {feedback.note && <p>{feedback.note}</p>}
+        <h2>{!feedback ? "The reader has not said if it helped" : feedback.isHelpful ? "It helped the reader" : "It did not help the reader"}</h2>
+        {feedback?.note && <p>{feedback.note}</p>}
       </section>
     );
   }

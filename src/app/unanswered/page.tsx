@@ -27,8 +27,10 @@ export default async function Unanswered() {
           </p>
         </div>
       </header>
-      {items.length > 0 && <UnansweredDesk key={person.id} items={items} documents={documents} />}
-      {complaints.length > 0 && <Complaints items={complaints} />}
+      <div className="stack">
+        {items.length > 0 && <UnansweredDesk key={person.id} items={items} documents={documents} />}
+        {complaints.length > 0 && <Complaints items={complaints} />}
+      </div>
     </>
   );
 }

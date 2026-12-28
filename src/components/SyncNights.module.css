@@ -1,24 +1,24 @@
 .sync { display: flex; align-items: center; gap: 16px; }
-.nights { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; gap: 32px; margin-top: 12px; }
-.nights section > h2 { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
-.nights h2 svg, .nights h3 svg { color: var(--muted); }
+.nights { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.nights h2 { margin-bottom: 14px; font-size: 18px; letter-spacing: -0.015em; }
 
 .calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.calendar a > span:first-child { white-space: nowrap; }
 .weekday { color: var(--muted); font-size: 14px; }
-.calendar a { display: flex; flex-direction: column; justify-content: space-between; height: clamp(76px, (100dvh - 290px) / 6, 104px); padding: 9px 11px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); }
-.calendar a[data-quiet] { border-color: transparent; background: none; color: var(--muted); }
-.calendar a:hover { background: var(--raised); }
-.calendar a[aria-current] { border-color: var(--green); background: var(--raised); }
-.icons { display: flex; gap: 6px; min-height: 20px; color: var(--green); }
+.calendar a { display: flex; flex-direction: column; justify-content: space-between; height: clamp(76px, (100dvh - 290px) / 6, 104px); padding: 9px 11px; border-radius: 12px; background: var(--ground); color: var(--ink); }
+.calendar a[data-quiet] { background: none; color: var(--muted); }
+.calendar a:hover { background: #e2e8e5; }
+.calendar a[aria-current] { background: var(--mint); }
+.calendar [aria-current] .icons { color: var(--ink); }
+.icons { display: flex; flex-wrap: wrap; gap: 2px 6px; min-height: 20px; color: var(--green); }
 .icons [data-failed], .key [data-failed] { color: var(--red); }
 .key { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; color: var(--muted); font-size: 15px; }
 .key li { display: flex; align-items: center; gap: 8px; }
 
-.nights .night { padding: 26px 30px 14px; }
-.nights .night > h2 { margin-bottom: 20px; font-size: 26px; line-height: 1.2; letter-spacing: -0.025em; }
+.nights .night > h2 { margin-bottom: 16px; font-size: 26px; line-height: 1.2; letter-spacing: -0.025em; }
 .night > p { padding-bottom: 14px; color: var(--muted); }
 .run { padding: 18px 0; border-top: 1px solid var(--line); color: var(--muted); }
-.run h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 16px; }
+.run h3 { display: flex; align-items: center; gap: 13px; margin-bottom: 10px; font-size: 16px; }
 .run li + li { margin-top: 6px; }
 .run summary { width: fit-content; color: var(--ink); cursor: pointer; }
 .run details ul { margin: 12px 0 0; }
@@ -26,8 +26,7 @@
 
 @media (max-width: 900px) {
   .sync { flex-direction: row-reverse; }
-  .nights { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .nights .night { padding: 20px 18px 6px; }
+  .nights { grid-template-columns: minmax(0, 1fr); }
   .calendar { gap: 4px; }
   .calendar a { height: 66px; padding: 6px 3px 6px 5px; font-size: 14px; letter-spacing: -0.03em; white-space: nowrap; }
   .icons { gap: 0; }

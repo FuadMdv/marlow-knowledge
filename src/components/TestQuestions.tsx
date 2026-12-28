@@ -36,30 +36,34 @@ export function TestQuestions({ tests }: { tests: Test[] }) {
   const shown = showsAll ? own : own.slice(0, TESTS_AT_FIRST);
 
   return (
-    <>
-      <div className={styles.kinds} role="group" aria-label="What is tested">
+    <div className="stack">
+      <div className={`split ${styles.kinds}`} role="group" aria-label="What is tested">
         {KINDS.map(({ kind, label, Icon }) => {
           const passedCount = ofKind(kind).filter(({ passed }) => passed).length;
           return (
-            <button key={kind} className="card" aria-pressed={kind === chosen} onClick={() => { setChosen(kind); setShowsAll(false); }}>
-              <Icon size={22} strokeWidth={1.75} />
+            <button key={kind} aria-pressed={kind === chosen} onClick={() => { setChosen(kind); setShowsAll(false); }}>
+              <i className="iconTile"><Icon size={17} strokeWidth={1.75} /></i>
               <strong>{passedCount} <small>of {ofKind(kind).length}</small></strong>
               <span>{label}</span>
             </button>
           );
         })}
       </div>
-      <ul className={styles.tests}>
-        {shown.map(({ number, question, askedAs, quote, passed, problems }) => (
-          <li key={number}>
-            <small>{askedAs ? `Asked as ${askedAs.toLowerCase()}` : "About a document closed to you"}</small>
-            <strong>{question ?? "This question stays hidden"}</strong>
-            {quote && <q>{quote}</q>}
-            <span data-failed={!passed || undefined}>{passed ? <Check size={17} strokeWidth={2} /> : <X size={17} strokeWidth={2} />}{passed ? outcome : problems.join(", ") || "Failed"}</span>
-          </li>
-        ))}
-      </ul>
-      {shown.length < own.length && <button className="showAll" onClick={() => setShowsAll(true)}>Show all {own.length}</button>}
-    </>
+      <section className="card">
+        <table className="table">
+          <thead><tr><th>Question</th><th>Asked as</th><th>Result</th></tr></thead>
+          <tbody>
+            {shown.map(({ number, question, askedAs, quote, passed, problems }) => (
+              <tr key={number}>
+                <td className="wide"><strong>{question ?? "This question stays hidden"}</strong>{quote && <p>{quote}</p>}</td>
+                <td>{askedAs ?? "About a closed document"}</td>
+                <td className={styles.result} data-failed={!passed || undefined}>{passed ? <Check size={18} strokeWidth={2} /> : <X size={18} strokeWidth={2} />}<span>{passed ? outcome : problems.join(", ") || "Failed"}</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {shown.length < own.length && <button className="more" onClick={() => setShowsAll(true)}>Show all {own.length}</button>}
+      </section>
+    </div>
   );
 }

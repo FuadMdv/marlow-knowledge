@@ -1,24 +1,22 @@
 import Link from "next/link";
+import { DocumentTable } from "@/components/DocumentTable";
 import { Filter } from "@/components/Filter";
-import { PaperSheet } from "@/components/PaperSheet";
-import { SOURCE_ICON, SOURCE_LABEL } from "@/components/sources";
+import { SOURCE_LABEL } from "@/components/sources";
 import { formatDate, HOUR } from "@/lib/clock";
 import { SOURCES } from "@/lib/types";
 import { getMarlow } from "@/server";
 import { currentPerson } from "@/server/session";
 import { disagreementListView, type Disagreement } from "@/server/views/disagreements";
 import { documentUseView, type DocumentUse } from "@/server/views/documents";
-import styles from "./documents.module.css";
 
 const OLD_AFTER_MS = 180 * 24 * HOUR;
-/** One row of pages on a wide screen. */
-const FIRST_PAGES = 4;
+const FIRST_IN_ORDER = 5;
 
 type Listed = DocumentUse & { /** Why someone should read it again. */ reason: string | null };
 
 /** Which documents do answers lean on, and which of them should someone read again? */
-export default async function Documents({ searchParams }: { searchParams: Promise<{ source?: string }> }) {
-  const [marlow, person, { source: wanted }] = [await getMarlow(), await currentPerson(), await searchParams];
+export default async function Documents({ searchParams }: { searchParams: Promise<{ source?: string; all?: string }> }) {
+  const [marlow, person, { source: wanted, all: showsAll }] = [await getMarlow(), await currentPerson(), await searchParams];
   const source = SOURCES.find((known) => known === wanted);
   const [all, disagreements] = await Promise.all([documentUseView(marlow, person), disagreementListView(marlow, person)]);
   const open = disagreements.filter(({ status }) => status === "open");
@@ -27,8 +25,8 @@ export default async function Documents({ searchParams }: { searchParams: Promis
     .map((document) => ({ ...document, reason: reasonOf(document, open, marlow.now()) }))
     .sort((a, b) => b.answerCount - a.answerCount || a.updatedAt.localeCompare(b.updatedAt));
   const doubtful = shown.filter(({ reason }) => reason);
-  const pages = doubtful.slice(0, FIRST_PAGES);
   const inOrder = shown.filter(({ reason }) => !reason);
+  const most = Math.max(...all.map(({ answerCount }) => answerCount));
 
   return (
     <>
@@ -44,19 +42,21 @@ export default async function Documents({ searchParams }: { searchParams: Promis
           })).filter(({ count }) => count),
         ]} />
       </header>
-      {pages.length > 0 && (
-        <ul className={styles.sheets}>
-          {pages.map((document) => <li key={document.id}><PaperSheet document={document} reason={document.reason} /></li>)}
-        </ul>
-      )}
-      {shown.length > pages.length && (
-        <details className={styles.others} open={!pages.length}>
-          <summary>{pages.length ? `Show the other ${shown.length - pages.length}` : `All ${shown.length}`}</summary>
-          <DocumentList title="Look at these too" documents={doubtful.slice(FIRST_PAGES)} />
-          <DocumentList title="In order" documents={inOrder.filter(({ answerCount }) => answerCount)} />
-          <DocumentList title="No answer uses these yet" documents={inOrder.filter(({ answerCount }) => !answerCount)} />
-        </details>
-      )}
+      <div className="stack">
+        {doubtful.length > 0 && (
+          <section className="card">
+            <header className="cardHead"><h2>Look at these again</h2></header>
+            <DocumentTable documents={doubtful} most={most} />
+          </section>
+        )}
+        {inOrder.length > 0 && (
+          <section className="card">
+            <header className="cardHead"><h2>In order</h2></header>
+            <DocumentTable documents={showsAll ? inOrder : inOrder.slice(0, FIRST_IN_ORDER)} most={most} />
+            {!showsAll && inOrder.length > FIRST_IN_ORDER && <Link className="more" scroll={false} href={`/documents?${source ? `source=${source}&` : ""}all=1`}>Show all {inOrder.length}</Link>}
+          </section>
+        )}
+      </div>
     </>
   );
 }
@@ -72,26 +72,4 @@ function reasonOf({ id, answerCount, updatedAt }: DocumentUse, open: Disagreemen
   const [other] = others.sort((a, b) => b.citedIn.answers - a.citedIn.answers);
   if (other) return `Differs from ${other.document.title}`;
   return Date.parse(now) - Date.parse(updatedAt) > OLD_AFTER_MS ? `Not changed since ${formatDate(updatedAt)}` : null;
-}
-
-function DocumentList({ title, documents }: { title: string; documents: Listed[] }) {
-  if (!documents.length) return null;
-  return (
-    <section className={styles.list}>
-      <h2>{title}</h2>
-      <ul>{documents.map((document) => <li key={document.id}><DocumentLine document={document} /></li>)}</ul>
-    </section>
-  );
-}
-
-function DocumentLine({ document: { id, title, source, answerCount, updatedAt, reason } }: { document: Listed }) {
-  const Icon = SOURCE_ICON[source];
-  return (
-    <Link href={`/documents/${id}`}>
-      <Icon size={18} strokeWidth={1.75} />
-      <strong>{title}</strong>
-      <span data-doubt={reason ? true : undefined}>{reason ?? `Changed ${formatDate(updatedAt)}`}</span>
-      <span>{answerCount ? `${answerCount} ${answerCount === 1 ? "answer" : "answers"}` : "Not used yet"}</span>
-    </Link>
-  );
 }

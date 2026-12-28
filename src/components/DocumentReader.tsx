@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import type { DocumentReading } from "@/server/views/documents";
 import { DocumentText } from "./DocumentText";
+import { Meter } from "./Meter";
 import styles from "./DocumentReader.module.css";
 
 type Asked = { question: string; answerId: string; answerCount: number; uses: { chunkId: string; quote: string }[] };
@@ -20,7 +21,7 @@ export function DocumentReader({ document: { kind, passages }, asked, disputed }
   }
 
   return (
-    <div className={styles.reader}>
+    <div className={`split ${styles.reader}`}>
       <div className={styles.page} data-one={open ? true : undefined}>
         {passages.map(({ chunkId, heading, text, isSuspicious, quotes, facts }) => {
           const lit = open ? open.uses.filter((use) => use.chunkId === chunkId).map(({ quote }) => quote) : quotes;
@@ -40,7 +41,7 @@ export function DocumentReader({ document: { kind, passages }, asked, disputed }
         <ul>
           {asked.map((item) => (
             <li key={item.question} data-open={item === open || undefined}>
-              <button aria-pressed={item === open} onClick={() => choose(item)}><span>{item.question}</span><b>{item.answerCount}</b></button>
+              <button aria-pressed={item === open} onClick={() => choose(item)}><span>{item.question}</span><Meter value={item.answerCount} most={Math.max(...asked.map(({ answerCount }) => answerCount))} /></button>
               {item === open && <Link href={`/ask/${item.answerId}`}>Read the answer</Link>}
             </li>
           ))}
