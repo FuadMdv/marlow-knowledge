@@ -4,7 +4,7 @@ import { search } from "@/lib/search";
 import { plainQuote } from "@/lib/text";
 import { askMarlow } from "@/server/ask";
 import type { Marlow } from "@/server/marlow";
-import { findPerson } from "@/server/people";
+import { examplePerson } from "@/server/people";
 import { answerView, type AnswerView } from "@/server/views/answers";
 import { searchView } from "@/server/views/documents";
 import { CASES, GUARDS, type EvalCase, type GuardCase } from "./cases";
@@ -27,7 +27,7 @@ export type EvalResult = {
 
 /** Who may open a sample document, read straight from the sample and not from the code under test. */
 function mayOpen(personId: string, sample: SampleDocument, now: string) {
-  const { groups, id } = findPerson(personId)!;
+  const { groups, id } = examplePerson(personId);
   let access = sample.access;
   // The index was last synced this morning at 6:00. Later changes are not in it yet.
   for (const event of sample.events ?? []) if ("access" in event && event.at <= now) access = event.access;
@@ -37,7 +37,7 @@ function mayOpen(personId: string, sample: SampleDocument, now: string) {
 const LAST_SYNC = "2026-12-23T06:00:00Z";
 
 export async function runCase(marlow: Marlow, samples: SampleDocument[], answerer: Answerer, test: EvalCase): Promise<EvalResult> {
-  const person = findPerson(test.personId)!;
+  const person = examplePerson(test.personId);
   const now = marlow.now();
   const readable = await marlow.index.readableBy(person, now);
   const hits = await search(test.question, readable, marlow.embedder);
@@ -97,7 +97,7 @@ export async function runGuard(marlow: Marlow, { id, personId, question, claims,
       };
     },
   };
-  const answer = await askMarlow(findPerson(personId)!, question, {
+  const answer = await askMarlow(examplePerson(personId), question, {
     index: marlow.index, embedder: marlow.embedder, answerer: badAnswerer, cache: new Map(), now: marlow.now(),
   });
   return { id, survived: answer.claims.length, passed: answer.claims.length === survives };

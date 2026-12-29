@@ -1,5 +1,7 @@
 # Marlow: answers from the company's own documents
 
+[![Checks](https://github.com/FuadMdv/marlow-knowledge/actions/workflows/checks.yml/badge.svg)](https://github.com/FuadMdv/marlow-knowledge/actions/workflows/checks.yml)
+
 Pellworth Mechanical repairs commercial heating and cooling. Its rules are spread over Google Drive, Notion and Slack, and
 some of them disagree. Marlow answers a question with exact quotes, shows a person only what they may open anyway, and
 tells the owners when two documents say different things. The company, its people and all documents are made up.
@@ -63,6 +65,26 @@ the documents closed to them, and expects every answer, search, count and contra
 
 `npm run eval` asks 37 questions and feeds six bad model answers through the checks.
 
+## For a company: its own tables and accounts
+
+The demo needs no sign-in, and a visitor can look at it as any of the example people. With `COMPANY_DATABASE_URL` set, the
+switch between people is gone: everybody signs in with an email and a password, and everything is kept in the tables of
+`supabase/migrations`. Any Postgres works; on a plain one the setup adds the few parts of Supabase the tables expect.
+
+```
+export COMPANY_DATABASE_URL=postgres://...
+npm run db:setup -- --example     # tables, example people and their history, moved to end today
+npm run account -- nora@pellworth.example
+npm run build && npm start
+```
+
+- **The database itself hides closed documents.** Marlow reads as the signed-in person, and row level security removes the
+  rest before a row leaves Postgres (`src/store/sql-index.ts`). A mistake in the app cannot open a document.
+- Passwords are saved as scrypt hashes, session tokens as SHA-256 hashes. A session lasts 12 hours, and a new password ends all of them.
+- After five wrong passwords the account waits 15 minutes. Whoever knows an email can cause that wait on purpose.
+- There is no screen for accounts and no "forgot password": both go through `npm run account`.
+- `tests/company.test.ts` runs in memory with PGlite, and in GitHub Actions on a Postgres 17 server with an ordinary user.
+
 ## The public demo
 
 On a host with several servers the demo needs one Postgres database, or each server would show its own data.
@@ -82,12 +104,11 @@ does without a key.
   search, checks and rights, not Claude. `npm run eval -- --live` asks Claude; it has never been run.
 - **The real connectors.** The Slack, Notion and Drive clients follow the official docs and pass tests with sample responses.
   They have never talked to a live account. The app uses the sample source.
-- **The database.** `supabase/migrations/0001_marlow.sql` has tables and row level security, tested with PGlite. The app is
-  not connected to it. Its search uses Postgres ranking, not BM25.
+- **The company's tables in real use.** They pass the tests on a Postgres server and hold the same example, but no company runs
+  on them yet. Search still ranks in the app (BM25); the ranking function in the migration is not used.
 
 ## Limits
 
-- Sign-in is a stand-in: a cookie picks one of the example people.
 - Changes of rights count from the next sync, not from the second they happen in the source.
 - Notion: we found no public endpoint that tells who may open a page, so an admin maps top pages to groups. Slack: a run
   reads the last 30 days again, so replies to older threads and deletions in them go unnoticed.

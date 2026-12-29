@@ -3,11 +3,13 @@ import { claudeAnswerer } from "@/ai/write-answer";
 import { sampleConnector } from "@/connectors/sample/sample-connector";
 import { mayCallClaude } from "@/lib/claude-limit";
 import { NOW } from "@/lib/clock";
+import { companyDatabase } from "@/lib/company-database";
 import { database, postgresState, type SharedState } from "@/lib/shared-state";
 import { SAMPLES } from "@/seed";
 import { seededMarlow } from "@/seed/replay";
 import { SAVED_ANSWERS } from "@/seed/saved-answers";
-import { createMarlow, emptyState, type Marlow, type MarlowState } from "./marlow";
+import { companyMarlow } from "./company";
+import { createMarlow, emptyState, memoryStores, type Marlow, type MarlowState } from "./marlow";
 
 const answerer = async () => ((await mayCallClaude()) ? claudeAnswerer : savedAnswerer(SAVED_ANSWERS));
 
@@ -27,16 +29,26 @@ const sharedMarlow = () => {
   return db && (shared.marlowState ??= postgresState(db, seed));
 };
 const open = (state: MarlowState) =>
-  createMarlow({ now: () => NOW, connect: (source) => sampleConnector(source, SAMPLES, () => NOW), answerer }, state);
+  createMarlow({ now: () => NOW, connect: (source) => sampleConnector(source, SAMPLES, () => NOW), answerer }, memoryStores(state));
+
+/** On the company's own tables nothing is held in memory, so there is nothing to load or save around the work. */
+const onTables = () => {
+  const db = companyDatabase();
+  return db && companyMarlow(db, answerer);
+};
 
 /** Marlow to look at. */
 export async function getMarlow(): Promise<Marlow> {
+  const company = onTables();
+  if (company) return company;
   const state = sharedMarlow();
   return state ? open(await state.read()) : inMemory();
 }
 
 /** Marlow for work that changes something. What it changed is saved when the work is done. */
 export async function changeMarlow<T>(work: (marlow: Marlow) => Promise<T>): Promise<T> {
+  const company = onTables();
+  if (company) return work(company);
   const state = sharedMarlow();
   return state ? state.change((current) => work(open(current))) : work(await inMemory());
 }

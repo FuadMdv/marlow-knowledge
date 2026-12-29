@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronsUpDown, CircleHelp, Files, FlaskConical, House, Menu, MessageSquareText, Quote, RefreshCw, Scale, Search, X, type LucideIcon } from "lucide-react";
+import { ChevronsUpDown, CircleHelp, Files, FlaskConical, House, LogOut, Menu, MessageSquareText, Quote, RefreshCw, Scale, Search, X, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
@@ -13,12 +13,13 @@ type Props = {
   company: string;
   people: Person[];
   personId: string;
+  isDemo: boolean;
   disagreementCount: number;
   unansweredCount: number;
 };
 
 /** A narrow rail of icons. A name shows beside its icon under the pointer. On a phone the menu opens with all names. */
-export function Sidebar({ company, people, personId, disagreementCount, unansweredCount }: Props) {
+export function Sidebar({ company, people, personId, isDemo, disagreementCount, unansweredCount }: Props) {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const close = () => setIsOpen(false);
@@ -59,14 +60,14 @@ export function Sidebar({ company, people, personId, disagreementCount, unanswer
           </nav>
         )}
         <div className={styles.foot}>
-          <PersonSwitch people={people} personId={personId} onSwitch={close} />
+          {isDemo ? <PersonSwitch people={people} personId={personId} onSwitch={close} /> : <SignOut person={people.find(({ id }) => id === personId)!} />}
         </div>
       </div>
     </header>
   );
 }
 
-/** A stand-in for sign-in. Everything on the screen is computed again with the rights of the chosen person. */
+/** For the demo, where nobody has an account. Everything on the screen is computed again with the rights of the chosen person. */
 function PersonSwitch({ people, personId, onSwitch }: { people: Person[]; personId: string; onSwitch: () => void }) {
   const router = useRouter();
   const person = people.find(({ id }) => id === personId)!;
@@ -85,5 +86,19 @@ function PersonSwitch({ people, personId, onSwitch }: { people: Person[]; person
         {people.map(({ id, name, title }) => <option key={id} value={id}>{`${name}, ${title.toLowerCase()}`}</option>)}
       </select>
     </label>
+  );
+}
+
+function SignOut({ person }: { person: Person }) {
+  const signOut = async () => {
+    await post("sign-out");
+    window.location.replace("/sign-in");
+  };
+  return (
+    <button className={styles.person} onClick={signOut} title="Sign out" aria-label={`Sign out ${person.name}`}>
+      <Initials name={person.name} />
+      <span className={styles.name}><strong>{person.name}</strong><small>Sign out</small></span>
+      <LogOut size={16} strokeWidth={1.75} />
+    </button>
   );
 }

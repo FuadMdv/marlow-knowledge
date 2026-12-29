@@ -4,8 +4,8 @@ import { sampleConnector, type SampleDocument } from "@/connectors/sample/sample
 import type { Connector } from "@/connectors/types";
 import { HOUR, NOW } from "@/lib/clock";
 import { SOURCES, type Source } from "@/lib/types";
-import { createMarlow, type Marlow, type MarlowOptions, type MarlowState } from "@/server/marlow";
-import { findPerson } from "@/server/people";
+import { createMarlow, emptyState, memoryStores, type Marlow, type MarlowOptions } from "@/server/marlow";
+import { examplePerson } from "@/server/people";
 import * as service from "@/server/service";
 import { SAMPLES } from "./index";
 import { dailyQuestions } from "./questions";
@@ -14,7 +14,7 @@ import { SAVED_ANSWERS } from "./saved-answers";
 type Step = { at: string; run: (marlow: Marlow) => Promise<unknown> };
 
 const day = (number: number, time: string) => `2026-12-${number}T${time}Z`;
-const who = (id: string) => findPerson(id)!;
+const who = (id: string) => examplePerson(id);
 
 const asks = (at: string, personId: string, question: string, opinion?: { isHelpful: boolean; note: string }): Step => ({
   at,
@@ -75,7 +75,7 @@ const failsOnce = (connector: Connector, now: string): Connector => ({
 type SeedOptions = { samples?: SampleDocument[]; answerer?: MarlowOptions["answerer"]; withPeople?: boolean };
 
 /** Plays the last month through the real sync, search and checks, so nothing in the example is typed in by hand. */
-export async function seededMarlow({ samples = SAMPLES, answerer, withPeople = true }: SeedOptions = {}, state?: MarlowState): Promise<Marlow> {
+export async function seededMarlow({ samples = SAMPLES, answerer, withPeople = true }: SeedOptions = {}, state = emptyState()): Promise<Marlow> {
   let now = NOW;
   const clock = () => now;
   const saved = savedAnswerer(SAVED_ANSWERS);
@@ -85,7 +85,7 @@ export async function seededMarlow({ samples = SAMPLES, answerer, withPeople = t
     connect: (source: Source) => failsOnce(sampleConnector(source, samples, clock), now),
     // The replay never calls a paid model, even if a key is set.
     answerer: () => (isReplaying || !answerer ? saved : answerer()),
-  }, state);
+  }, memoryStores(state));
   const steps = [...SYNCS, ...(withPeople ? PEOPLE_STEPS : [])].sort((a, b) => a.at.localeCompare(b.at));
   for (const step of steps) {
     now = step.at;

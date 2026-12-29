@@ -1,10 +1,10 @@
 import { notFound } from "@/server/refusal";
 import { sessionSchema } from "@/server/requests";
 import { readBody, respond } from "@/server/respond";
-import { currentPerson, switchPerson } from "@/server/session";
+import { requirePerson, switchPerson } from "@/server/session";
 import { sessionView } from "@/server/views/overview";
 
-export const GET = () => respond(async () => sessionView(await currentPerson()));
+export const GET = () => respond(async () => sessionView(await requirePerson()));
 
 export const POST = (request: Request) =>
   respond(async () => {

@@ -3,6 +3,10 @@ import { SOURCES } from "@/lib/types";
 
 const question = z.string().trim().min(3, "Write a question.").max(400, "Keep the question under 400 characters.");
 
+export const signInSchema = z.object({
+  email: z.string().trim().min(3, "Write your email.").max(200),
+  password: z.string().min(1, "Write your password.").max(200),
+});
 export const sessionSchema = z.object({ personId: z.string().max(40) });
 export const askSchema = z.object({ question });
 export const searchSchema = z.object({ q: question });

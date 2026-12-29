@@ -10,7 +10,9 @@
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
-    "eval": "tsx evals/run.ts"
+    "eval": "tsx evals/run.ts",
+    "db:setup": "tsx scripts/setup-database.ts",
+    "account": "tsx scripts/save-account.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.23.0",

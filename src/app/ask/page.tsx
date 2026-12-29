@@ -2,7 +2,7 @@ import Link from "next/link";
 import { AskBox } from "@/components/AskBox";
 import { Meter } from "@/components/Meter";
 import { SOURCE_ICON } from "@/components/sources";
-import { formatDay, formatTime, TODAY } from "@/lib/clock";
+import { formatDay, formatTime } from "@/lib/clock";
 import { getMarlow } from "@/server";
 import { currentPerson } from "@/server/session";
 import { answerListView } from "@/server/views/answers";
@@ -26,7 +26,7 @@ export default async function Ask() {
             <ul>
               {own.map(({ id, question, askedAt, state }) => (
                 <li key={id}>
-                  <Link href={`/ask/${id}`}>{question}<small>{state === "not_found" ? "Not found" : askedAt.startsWith(TODAY) ? formatTime(askedAt) : formatDay(askedAt)}</small></Link>
+                  <Link href={`/ask/${id}`}>{question}<small>{state === "not_found" ? "Not found" : askedAt.startsWith(marlow.now().slice(0, 10)) ? formatTime(askedAt) : formatDay(askedAt)}</small></Link>
                 </li>
               ))}
             </ul>

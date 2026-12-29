@@ -2,7 +2,7 @@ import { TestQuestions } from "@/components/TestQuestions";
 import { plainQuote } from "@/lib/text";
 import { getMarlow } from "@/server";
 import { pageOrNotFound } from "@/server/page-or-not-found";
-import { findPerson } from "@/server/people";
+import { examplePerson } from "@/server/people";
 import { requireAdmin } from "@/server/service";
 import { currentPerson } from "@/server/session";
 import { qualityView } from "@/server/views/quality";
@@ -18,7 +18,7 @@ export default async function Quality() {
   const { questions, guards, guardResults, results, mode } = evals;
   const tests = results.map((result, index) => ({
     number: index + 1, kind: result.kind, passed: result.passed,
-    question: result.isClosed ? null : result.question, askedAs: result.isClosed ? null : findPerson(result.personId)!.title,
+    question: result.isClosed ? null : result.question, askedAs: result.isClosed ? null : examplePerson(result.personId).title,
     quote: result.isClosed || !result.quote ? null : plainQuote(result.quote),
     problems: result.isClosed ? [] : result.problems,
   }));
