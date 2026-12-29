@@ -47,6 +47,7 @@ svg { flex: none; }
 .quietButton[aria-pressed="true"] { border-color: var(--green); }
 
 .field { min-width: 0; height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--ground); color: var(--ink); }
+select.field { width: 100%; padding-right: 42px; appearance: none; text-overflow: ellipsis; background: var(--ground) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23566' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 14px center no-repeat; }
 .field::placeholder { color: var(--muted); opacity: 1; }
 
 .iconButton { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: var(--radius-control); color: var(--ink); }

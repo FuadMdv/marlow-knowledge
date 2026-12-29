@@ -15,7 +15,8 @@
 .closest blockquote { margin: 12px 0 16px; color: var(--ink); font-size: 20px; line-height: 1.6; letter-spacing: -0.01em; }
 .closest a { margin-right: 14px; color: var(--ink); font-weight: 500; }
 .closest a:hover, .decided a { color: var(--green); }
-.decision form { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: end; gap: 10px; padding-top: 16px; border-top: 1px solid var(--line); }
+.decision form { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 10px; padding-top: 16px; border-top: 1px solid var(--line); }
+.decision label { grid-column: 1 / -1; }
 .decision label span { display: block; margin-bottom: 8px; }
 .decision select { width: 100%; }
 .decided { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
