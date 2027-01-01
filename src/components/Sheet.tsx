@@ -35,7 +35,7 @@ export function Sheet({ statement, isRight, onChoose }: Props) {
         <span><strong>{document.ownerName}</strong><span>Changed {formatDate(date)}</span></span>
         {citedIn.answers > 0
           ? <span><strong>{plural(citedIn.answers, "answer", "answers")}</strong><span>to {plural(citedIn.people, "person", "people")}</span></span>
-          : <span>Not in an answer yet</span>}
+          : <span>Not used yet</span>}
       </span>
     </>
   );
