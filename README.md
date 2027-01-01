@@ -101,7 +101,7 @@ does without a key.
 ## What is not verified
 
 - **The model.** Without a key, answers are examples written by hand in the model's format, and the API says `saved`. They test
-  search, checks and rights, not Claude. `npm run eval -- --live` asks Claude; it has never been run.
+  search, checks and rights, not Claude. `npm run eval -- --live` asks Claude and writes accuracy, time and cost to `evals/RESULTS.md`; it has never been run.
 - **The real connectors.** The Slack, Notion and Drive clients follow the official docs and pass tests with sample responses.
   They have never talked to a live account. The app uses the sample source.
 - **The company's tables in real use.** They pass the tests on a Postgres server and hold the same example, but no company runs

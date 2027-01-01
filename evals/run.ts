@@ -5,6 +5,7 @@ import { runEvals } from "@/evals/run-evals";
 import { SAMPLES } from "@/seed";
 import { seededMarlow } from "@/seed/replay";
 import { SAVED_ANSWERS } from "@/seed/saved-answers";
+import { measureCalls } from "./measure";
 
 // Saved answers test our search, checks and permissions, not the model. `npm run eval -- --live` asks Claude and costs money.
 const isLive = process.argv.includes("--live");
@@ -13,6 +14,7 @@ if (isLive && !hasKey()) {
   process.exit(1);
 }
 
+const save = isLive ? measureCalls() : null;
 const marlow = await seededMarlow({ withPeople: false });
 const report = await runEvals(marlow, SAMPLES, isLive ? claudeAnswerer : savedAnswerer(SAVED_ANSWERS));
 
@@ -30,6 +32,8 @@ line("Says \"not found\" when it should", report.refusals);
 console.log(`${"  of these, stopped by search alone".padEnd(38)}${report.refusedBySearch}`);
 line("Bad model answers stopped", report.guards);
 console.log(`${"Leaks".padEnd(38)}${report.leaks}`);
+
+await save?.({ ...report.questions, failed: report.results.filter(({ passed }) => !passed).map(({ id }) => id) });
 
 const failed = report.questions.passed < report.questions.total || report.guards.passed < report.guards.total || report.leaks > 0;
 process.exit(failed ? 1 : 0);
